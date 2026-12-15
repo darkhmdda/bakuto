@@ -1,0 +1,50 @@
+import 'dart:ui';
+
+import 'package:flame/game.dart';
+
+import '../core/pixel.dart';
+import '../core/settings.dart';
+import '../core/wallet.dart';
+import 'scenes/credits_scene.dart';
+import 'scenes/disclaimer_scene.dart';
+import 'scenes/lobby_scene.dart';
+import 'scenes/settings_scene.dart';
+
+/// Juego raíz. Su tamaño es el del lienzo pixel (270×480…600); el escalado
+/// entero a la pantalla lo hace [PixelViewport].
+class BakutoGame extends FlameGame {
+  BakutoGame({required this.wallet, required this.settings});
+
+  final Wallet wallet;
+  final Settings settings;
+  late final RouterComponent router;
+
+  /// Inicio de la zona segura de 480 px dentro del lienzo.
+  double get safeTop => ((size.y - kBaseHeight) / 2).floorToDouble();
+
+  @override
+  Color backgroundColor() => Palette.night;
+
+  @override
+  Future<void> onLoad() async {
+    router = RouterComponent(
+      initialRoute: settings.disclaimerAccepted ? 'lobby' : 'disclaimer',
+      routes: {
+        'disclaimer': Route(DisclaimerScene.new, maintainState: false),
+        'lobby': Route(LobbyScene.new),
+        'settings': Route(SettingsScene.new, maintainState: false),
+        'credits': Route(CreditsScene.new, maintainState: false),
+      },
+    );
+    add(router);
+  }
+
+  /// Botón "atrás" de Android. Devuelve `true` si lo gestionó el juego.
+  bool handleBack() {
+    if (router.canPop()) {
+      router.pop();
+      return true;
+    }
+    return false;
+  }
+}

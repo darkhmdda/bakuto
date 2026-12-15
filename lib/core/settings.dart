@@ -1,0 +1,29 @@
+import 'package:flutter/foundation.dart';
+
+import 'storage.dart';
+
+/// Preferencias del jugador.
+class Settings extends ChangeNotifier {
+  Settings(this._store);
+
+  static const _kSound = 'settings.sound';
+  static const _kVibration = 'settings.vibration';
+  static const _kDisclaimer = 'settings.disclaimerAccepted';
+
+  final KeyValueStore _store;
+
+  bool get sound => _store.getBool(_kSound) ?? true;
+  set sound(bool value) => _write(_kSound, value);
+
+  bool get vibration => _store.getBool(_kVibration) ?? true;
+  set vibration(bool value) => _write(_kVibration, value);
+
+  /// El aviso "sin dinero real / +18" se muestra hasta que se acepta.
+  bool get disclaimerAccepted => _store.getBool(_kDisclaimer) ?? false;
+  set disclaimerAccepted(bool value) => _write(_kDisclaimer, value);
+
+  void _write(String key, bool value) {
+    _store.setBool(key, value);
+    notifyListeners();
+  }
+}

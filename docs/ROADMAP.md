@@ -19,6 +19,7 @@ Las casillas `[ ]` se marcan a medida que avanzamos.
 | Dirección de arte | Garito japonés nocturno: farolillos, neón, tatamis y fieltro. Paleta limitada (≈32 colores). Estilo adulto, sin mascotas infantiles. |
 | Assets | CC0 primero (Kenney: cartas pixel, sonidos de casino). Lo que falte, lo dibujamos. Todo queda registrado en `CREDITS.md`. |
 | Economía | Fichas virtuales **que nunca se compran ni se canjean**. Recarga gratuita diaria si te quedas sin fichas. |
+| Distribución | **Solo GitHub Releases**: APK firmado que se genera al subir una etiqueta `vX.Y.Z` (ver `docs/RELEASES.md`). No va a Play Store. |
 | Calidad | Cada juego lleva tests de reglas y una **simulación de RTP** (≥100 000 rondas) antes de darlo por terminado. |
 
 ---
@@ -27,16 +28,20 @@ Las casillas `[ ]` se marcan a medida que avanzamos.
 
 Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 
-- [ ] Proyecto Flutter + Flame, paquete `com.<tu-usuario>.bakuto`
-- [ ] Configuración pixel perfect (lienzo 270×480, escalado entero y bandas)
-- [ ] Paleta de colores y fuente pixel (OFL)
-- [ ] Pantalla de aviso: "Solo entretenimiento · Sin dinero real · Mayores de 18"
-- [ ] Menú principal (el vestíbulo del garito) con las puertas de los juegos
-- [ ] Monedero compartido (saldo guardado en el móvil) y recarga diaria
-- [ ] Gestor de sonido (efectos de Kenney) y ajustes básicos (volumen, vibración)
-- [ ] Componentes comunes: botón pixel, panel, contador de fichas, selector de apuesta
-- [ ] CI en GitHub Actions: `flutter analyze` + `flutter test`
-- [ ] `CREDITS.md` y pantalla de créditos y licencias
+- [x] Proyecto Flutter + Flame, paquete `com.darkhmdda.bakuto`
+- [x] Configuración pixel perfect (lienzo 270×480…600, escalado entero y bandas)
+- [x] Paleta de colores y fuentes pixel (Silkscreen y DotGothic16, OFL)
+- [x] Pantalla de aviso: "Solo entretenimiento · Sin dinero real · Mayores de 18"
+- [x] Menú principal (el vestíbulo del garito) con las puertas de los juegos
+- [x] Monedero compartido (saldo guardado en el móvil) y recarga diaria
+- [x] Ajustes básicos (sonido, vibración) y vibración al pulsar
+- [ ] Gestor de sonido con los efectos CC0 de Kenney (falta añadir los archivos de audio)
+- [x] Componentes comunes: botón pixel, panel, contador de fichas
+- [ ] Selector de apuesta (se hace con el blackjack, que es el primero que lo usa)
+- [x] CI en GitHub Actions: `flutter analyze` + `flutter test`
+- [x] Release automática: APK firmado en GitHub Releases al subir una etiqueta
+- [x] `CREDITS.md` y pantalla de créditos y licencias
+- [ ] Probar el APK en un móvil real
 
 **Listo cuando:** se instala en Android, muestra el vestíbulo y el saldo persiste al cerrar la app.
 
@@ -94,14 +99,13 @@ Se elige según las ganas; no hace falta hacerlas todas.
 - [ ] Supabase: cuenta, copia del saldo en la nube y rankings
 - [ ] Nada de lo online permite comprar ni transferir fichas
 
-## Fase 8: Pulido y publicación
+## Fase 8: Pulido y lanzamiento en GitHub
 
-- [ ] Icono, pantalla de carga, música y transiciones
+- [ ] Icono adaptativo pixel, pantalla de carga, música y transiciones
 - [ ] Pruebas en varios tamaños de pantalla y en móviles modestos
-- [ ] Ficha de Play Store: capturas, descripción y política de privacidad
-- [ ] Cuestionario de clasificación: **apuestas simuladas = sí**, público 18+, fuera del programa Familias
-- [ ] Sin anuncios de apuestas reales ni enlaces a casinos
-- [ ] Prueba interna, después prueba cerrada y, por último, producción
+- [ ] Página del repo: capturas, GIF de juego e instrucciones de instalación
+- [ ] Notas de versión claras en cada release
+- [ ] Versión 1.0.0 publicada en GitHub Releases
 
 ---
 

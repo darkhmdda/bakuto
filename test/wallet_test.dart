@@ -1,0 +1,63 @@
+import 'package:bakuto/core/storage.dart';
+import 'package:bakuto/core/wallet.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late MemoryStore store;
+  late DateTime now;
+  Wallet wallet() => Wallet(store, clock: () => now);
+
+  setUp(() {
+    store = MemoryStore();
+    now = DateTime(2026, 12, 15, 10);
+  });
+
+  test('empieza con el saldo inicial', () {
+    expect(wallet().balance, Wallet.startingBalance);
+  });
+
+  test('apostar descuenta y no permite pasarse del saldo', () {
+    final w = wallet();
+    expect(w.tryBet(300), isTrue);
+    expect(w.balance, 700);
+    expect(w.tryBet(701), isFalse);
+    expect(w.tryBet(0), isFalse);
+    expect(w.tryBet(-5), isFalse);
+    expect(w.balance, 700);
+  });
+
+  test('los premios suman y no admiten negativos', () {
+    final w = wallet()..credit(250);
+    expect(w.balance, 1250);
+    expect(() => w.credit(-1), throwsArgumentError);
+  });
+
+  test('el saldo persiste entre sesiones', () {
+    wallet().tryBet(400);
+    expect(wallet().balance, 600);
+  });
+
+  test('recarga diaria: solo por debajo del objetivo y una vez al día', () {
+    final w = wallet();
+    expect(w.canClaimDaily, isFalse); // con 1000 no hace falta
+
+    w.tryBet(900);
+    expect(w.canClaimDaily, isTrue);
+    expect(w.claimDaily(), 900);
+    expect(w.balance, Wallet.dailyRefillTarget);
+
+    w.tryBet(500);
+    expect(w.canClaimDaily, isFalse); // ya reclamada hoy
+    expect(w.claimDaily(), 0);
+
+    now = now.add(const Duration(days: 1));
+    expect(w.canClaimDaily, isTrue);
+    expect(w.claimDaily(), 500);
+  });
+
+  test('la recarga nunca quita fichas a quien tiene de sobra', () {
+    final w = wallet()..credit(5000);
+    expect(w.claimDaily(), 0);
+    expect(w.balance, 6000);
+  });
+}
