@@ -1,0 +1,39 @@
+name: Limpiar APK de prueba
+
+# Borra los APK de prueba (Artifacts) que dejan las compilaciones de cada push, para que
+# no se llene el espacio de GitHub. Las Releases (versiones publicadas) no se tocan.
+# - Sola: todos los días, borra los que tengan más de 3 días.
+# - A mano: Actions → «Limpiar APK de prueba» → Run workflow (con 0 días borra todos).
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: 'Borrar los que tengan más de estos días (0 = todos)'
+        required: false
+        default: '3'
+
+permissions:
+  actions: write
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Borrar APK de prueba viejos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIAS: ${{ inputs.dias || '3' }}
+        run: |
+          limite=$(date -u -d "-${DIAS} days" +%Y-%m-%dT%H:%M:%SZ)
+          echo "Se borran los APK de prueba creados antes de $limite"
+          ids=$(gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.created_at < \"$limite\") | .id")
+          n=0
+          for id in $ids; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && n=$((n+1))
+          done
+          echo "Borrados: $n"
+          echo "### 🧹 APK de prueba borrados: $n" >> "$GITHUB_STEP_SUMMARY"
+          echo "GitHub recalcula el espacio usado cada 6–12 horas." >> "$GITHUB_STEP_SUMMARY"

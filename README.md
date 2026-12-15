@@ -21,7 +21,7 @@ Blackjack · Tragaperras · Ruleta · Vídeo póker · Rasca y gana · Texas Hol
 
 ## Instalar
 
-Descarga el último `.apk` desde [Releases](https://github.com/darkhmdda/bakuto/releases) e instálalo en tu Android
+Descarga el último `.apk` desde [Releases](https://github.com/darkhmdda/bakuto/releases) e instálalo en tu Android. Si ya lo tienes, se instala encima y conservas tus fichas
 (hay que permitir instalar apps de origen desconocido). Más detalles en [docs/RELEASES.md](docs/RELEASES.md).
 
 ## Desarrollo

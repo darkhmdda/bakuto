@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 
 import '../../core/pixel.dart';
+import '../../core/version.dart';
 import '../bakuto_game.dart';
 import '../ui/night_backdrop.dart';
 import '../ui/pixel_button.dart';
@@ -64,6 +65,12 @@ class SettingsScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(bw, 22),
         position: Vector2(x, top + 290),
         onPressed: game.router.pop,
+      ),
+      TextComponent(
+        text: 'VERSIÓN ${kAppVersion.toUpperCase()}',
+        textRenderer: PixelFont.body(color: Palette.grey),
+        anchor: Anchor.bottomCenter,
+        position: Vector2(w / 2, top + kBaseHeight - 8),
       ),
     ]);
   }

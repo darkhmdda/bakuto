@@ -40,19 +40,34 @@ no deja instalar la actualización encima y el jugador pierde su partida guardad
 
 4. Borra `keystore.txt`.
 
+## Compilaciones automáticas
+
+El workflow **Android APK** (`.github/workflows/android.yml`) hace todo:
+
+| Cuándo | Qué hace |
+|---|---|
+| Push a `main` (salvo si solo cambia README o `docs/`) | Revisa el código, pasa los tests y deja un APK de prueba en **Artifacts** durante 3 días |
+| Pull request | Revisa el código y pasa los tests |
+| **Run workflow** con una versión, o etiqueta `vX.Y.Z` | Lo anterior y además publica la **Release** con el APK |
+
+Los APK de prueba se descargan desde la ejecución en la pestaña **Actions** (sección *Artifacts*, viene en un .zip).
+El workflow **Limpiar APK de prueba** los borra cada día si tienen más de 3 días; también se puede lanzar a mano (0 = borrar todos).
+
+La versión instalada se ve en **Ajustes**, abajo del todo (`0.2.0`, o `0.1.0-dev.12` en los de prueba).
+
 ## Publicar una versión
 
-**Desde la web (lo más fácil):** pestaña **Actions** → **Release** → **Run workflow** →
-escribe la versión (por ejemplo `0.2.0`) → **Run workflow**.
+**Desde la web:** pestaña **Actions** → **Android APK** → **Run workflow** → escribe la versión
+(por ejemplo `0.2.0`) → **Run workflow**. Vacío = solo compilar.
 
-**Desde la terminal:** crea y sube la etiqueta:
+**Desde la terminal:**
 
-   ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
-   ```
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
 
-En unos minutos aparece la release en la pestaña **Releases**, con `bakuto-v0.2.0.apk`.
+En unos minutos aparece la release en la pestaña **Releases**, con `Bakuto-0.2.0.apk`.
 
 ## Instalar en el móvil
 
