@@ -97,10 +97,15 @@ jobs:
       - name: Compilar APK
         if: github.event_name != 'pull_request'
         run: |
-          flutter build apk --release \
-            --build-name="${{ steps.version.outputs.name }}" \
-            --build-number="${{ steps.version.outputs.code }}" \
-            --dart-define=BAKUTO_VERSION="${{ steps.version.outputs.name }}"
+          # Gradle descarga el NDK y librerías; si la red falla (zip dañado,
+          # error 429), se reintenta una vez antes de dar la compilación por fallida.
+          build() {
+            flutter build apk --release \
+              --build-name="${{ steps.version.outputs.name }}" \
+              --build-number="${{ steps.version.outputs.code }}" \
+              --dart-define=BAKUTO_VERSION="${{ steps.version.outputs.name }}"
+          }
+          build || { echo "::warning::Falló la compilación; reintentando en 30 s"; sleep 30; build; }
           cp build/app/outputs/flutter-apk/app-release.apk "Bakuto-${{ steps.version.outputs.name }}.apk"
 
       # Las versiones publicadas ya llevan el APK en su Release: no se guarda aparte.
