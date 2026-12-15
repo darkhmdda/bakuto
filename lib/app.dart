@@ -17,9 +17,9 @@ class PixelViewport extends StatefulWidget {
 }
 
 class _PixelViewportState extends State<PixelViewport> {
-  // El lienzo se fija la primera vez: girar o redimensionar no reconstruye
-  // las escenas. Si cambia el escalado, solo se reescala la imagen.
-  int? _canvasHeight;
+  // El tamaño del lienzo se fija la primera vez: las escenas se construyen
+  // con él y no se recolocan. Si luego cambia la pantalla, solo se reescala.
+  (int, int)? _canvas;
 
   @override
   Widget build(BuildContext context) {
@@ -32,18 +32,18 @@ class _PixelViewportState extends State<PixelViewport> {
             constraints.maxWidth * dpr,
             constraints.maxHeight * dpr,
           );
-          final height = _canvasHeight ??= layout.height;
+          final (width, height) = _canvas ??= (layout.width, layout.height);
           // Tamaño en píxeles lógicos de Flutter que equivale a
           // `layout.scale` píxeles físicos por píxel del juego.
           final logicalScale = layout.scale / dpr;
           return Center(
             child: SizedBox(
-              width: layout.width * logicalScale,
+              width: width * logicalScale,
               height: height * logicalScale,
               child: FittedBox(
                 fit: BoxFit.fill,
                 child: SizedBox(
-                  width: layout.width.toDouble(),
+                  width: width.toDouble(),
                   height: height.toDouble(),
                   child: GameWidget(game: widget.game),
                 ),

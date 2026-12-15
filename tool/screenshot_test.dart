@@ -1,4 +1,4 @@
-// Capturas de las escenas a 1080×2400 (sin Android).
+// Capturas de las escenas en dos móviles típicos (sin Android).
 // Uso: flutter test tool/screenshot_test.dart  ->  build/screenshots/*.png
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -20,43 +20,50 @@ Future<void> loadFont(String family, String path) async {
 }
 
 void main() {
-  for (final route in ['disclaimer', 'lobby', 'settings', 'credits']) {
-    testWidgets('shot $route', (tester) async {
-      await tester.runAsync(() async {
-        await loadFont('Silkscreen', 'assets/fonts/Silkscreen-Regular.ttf');
-        await loadFont('DotGothic16', 'assets/fonts/DotGothic16-Regular.ttf');
-      });
-      tester.view.physicalSize = const Size(1080, 2400);
-      tester.view.devicePixelRatio = 2.625;
-      final store = MemoryStore();
-      final settings = Settings(store)
-        ..disclaimerAccepted = route != 'disclaimer';
-      final wallet = Wallet(store)..tryBet(350);
-      final game = BakutoGame(wallet: wallet, settings: settings);
-      final key = GlobalKey();
-      await tester.pumpWidget(
-        RepaintBoundary(
-          key: key,
-          child: BakutoApp(game: game),
-        ),
-      );
-      for (var i = 0; i < 10; i++) {
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-      if (route == 'settings' || route == 'credits') {
-        game.router.pushNamed(route);
+  const devices = {
+    '720x1604': (Size(720, 1604), 2.0),
+    '1080x2400': (Size(1080, 2400), 2.625),
+  };
+  for (final MapEntry(key: device, value: (size, dpr)) in devices.entries) {
+    for (final route in ['disclaimer', 'lobby', 'settings', 'credits']) {
+      testWidgets('shot $device $route', (tester) async {
+        await tester.runAsync(() async {
+          await loadFont('Silkscreen', 'assets/fonts/Silkscreen-Regular.ttf');
+          await loadFont('DotGothic16', 'assets/fonts/DotGothic16-Regular.ttf');
+        });
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = dpr;
+        final store = MemoryStore();
+        final settings = Settings(store)
+          ..disclaimerAccepted = route != 'disclaimer';
+        final wallet = Wallet(store)..tryBet(350);
+        final game = BakutoGame(wallet: wallet, settings: settings);
+        final key = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: key,
+            child: BakutoApp(game: game),
+          ),
+        );
         for (var i = 0; i < 10; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-      }
-      await tester.runAsync(() async {
-        final boundary =
-            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-        final img = await boundary.toImage(pixelRatio: 2.625);
-        final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-        (File('build/screenshots/$route.png')..createSync(recursive: true))
-            .writeAsBytesSync(bytes!.buffer.asUint8List());
+        if (route == 'settings' || route == 'credits') {
+          game.router.pushNamed(route);
+          for (var i = 0; i < 10; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+        }
+        await tester.runAsync(() async {
+          final boundary =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final img = await boundary.toImage(pixelRatio: dpr);
+          final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+          (File('build/screenshots/${device}_$route.png')
+                ..createSync(recursive: true))
+              .writeAsBytesSync(bytes!.buffer.asUint8List());
+        });
       });
-    });
+    }
   }
 }

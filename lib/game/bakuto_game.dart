@@ -11,7 +11,7 @@ import 'scenes/disclaimer_scene.dart';
 import 'scenes/lobby_scene.dart';
 import 'scenes/settings_scene.dart';
 
-/// Juego raíz. Su tamaño es el del lienzo pixel (270×480…600); el escalado
+/// Juego raíz. Su tamaño es el del lienzo pixel (desde 240×480); el escalado
 /// entero a la pantalla lo hace [PixelViewport].
 class BakutoGame extends FlameGame {
   BakutoGame({

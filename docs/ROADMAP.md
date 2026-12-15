@@ -14,7 +14,7 @@ Las casillas `[ ]` se marcan a medida que avanzamos.
 |---|---|
 | Motor | **Flutter + Flame** (Dart). Supabase solo en la fase 7 y opcional. |
 | Lógica de cartas | `card_table_engine` (MIT) para blackjack y Hold'em; `poker` (Apache‑2.0) para equidades. El resto lo escribimos nosotros. |
-| Pantalla | Vertical. Lienzo base de **270×480 px** escalado por enteros (×3 = 810×1440, ×4 = 1080×1920), con márgenes que crecen en pantallas más alargadas. Se valida en la fase 0. |
+| Pantalla | Vertical. Zona segura de **240×480 px** con escalado entero; el lienzo crece hasta llenar la pantalla (720 de ancho → ×3, 1080 → ×4, 1440 → ×6). Validado en un móvil real en la fase 0. |
 | Render | `FilterQuality.none`, posiciones redondeadas a píxel entero, sin rotar sprites pixel. |
 | Dirección de arte | Garito japonés nocturno: farolillos, neón, tatamis y fieltro. Paleta limitada (≈32 colores). Estilo adulto, sin mascotas infantiles. |
 | Assets | CC0 primero (Kenney: cartas pixel, sonidos de casino). Lo que falte, lo dibujamos. Todo queda registrado en `CREDITS.md`. |
@@ -29,7 +29,7 @@ Las casillas `[ ]` se marcan a medida que avanzamos.
 Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 
 - [x] Proyecto Flutter + Flame, paquete `com.darkhmdda.bakuto`
-- [x] Configuración pixel perfect (lienzo 270×480…600, escalado entero y bandas)
+- [x] Configuración pixel perfect (zona segura 240×480, escalado entero, el lienzo llena la pantalla)
 - [x] Paleta de colores y fuentes pixel (Silkscreen y DotGothic16, OFL)
 - [x] Pantalla de aviso: "Solo entretenimiento · Sin dinero real · Mayores de 18"
 - [x] Menú principal (el vestíbulo del garito) con las puertas de los juegos
@@ -41,7 +41,7 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 - [x] CI en GitHub Actions: `flutter analyze` + `flutter test`
 - [x] Release automática: APK firmado en GitHub Releases al subir una etiqueta
 - [x] `CREDITS.md` y pantalla de créditos y licencias
-- [ ] Probar el APK en un móvil real
+- [x] Probar el APK en un móvil real (720×1604)
 
 **Listo cuando:** se instala en Android, muestra el vestíbulo y el saldo persiste al cerrar la app.
 
@@ -81,7 +81,7 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 - [ ] Bots con personalidades distintas
 - [ ] Botes laterales, all‑in y showdown animado
 - [ ] Calculadora de probabilidades opcional (paquete `poker`)
-- [ ] Ajuste de UI para que la mesa se lea bien en 270×480
+- [ ] Ajuste de UI para que la mesa se lea bien en 240×480
 
 ## Fase 6: Mesas extra
 

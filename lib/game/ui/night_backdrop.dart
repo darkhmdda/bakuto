@@ -53,9 +53,11 @@ class NightBackdrop extends PositionComponent with HasGameReference {
     }
 
     if (lanterns) {
+      // A los lados del cartel de neón, bajo la barra superior.
+      final y = ((h - kBaseHeight) / 2).floor() + 50;
       final glow = (math.sin(_t * 2) + 1) / 2 > 0.5;
-      _lantern(canvas, 18, 26, glow);
-      _lantern(canvas, w - 32, 26, !glow);
+      _lantern(canvas, 18, y, glow);
+      _lantern(canvas, w - 32, y, !glow);
     }
   }
 

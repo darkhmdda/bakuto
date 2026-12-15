@@ -1,15 +1,17 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-/// Ancho del lienzo pixel art. Siempre fijo.
-const int kBaseWidth = 270;
-
-/// Alto mínimo del lienzo: la "zona segura" donde todo debe caber.
+/// Zona segura: todo lo importante cabe en 240×480 y va centrado.
+/// El lienzo crece hasta llenar la pantalla (más fondo), sin pasar del máximo.
+///
+/// 240 de ancho da escalados enteros exactos en los anchos de móvil más
+/// comunes: 720 → ×3, 1080 → ×4 (270 de ancho), 1440 → ×6.
+const int kBaseWidth = 240;
 const int kBaseHeight = 480;
 
-/// Alto máximo: en pantallas más alargadas el lienzo crece hasta aquí
-/// (fondo extra) y a partir de ahí aparecen bandas.
-const int kMaxHeight = 600;
+/// A partir de aquí ya no crece el lienzo y aparecen bandas (tablets).
+const int kMaxWidth = 320;
+const int kMaxHeight = 720;
 
 /// Cómo se coloca el lienzo pixel dentro de la pantalla física.
 class PixelLayout {
@@ -33,8 +35,9 @@ class PixelLayout {
       1,
       math.min(physicalWidth ~/ kBaseWidth, physicalHeight ~/ kBaseHeight),
     );
+    final width = (physicalWidth ~/ scale).clamp(kBaseWidth, kMaxWidth);
     final height = (physicalHeight ~/ scale).clamp(kBaseHeight, kMaxHeight);
-    return PixelLayout(scale: scale, width: kBaseWidth, height: height);
+    return PixelLayout(scale: scale, width: width, height: height);
   }
 
   /// Desplazamiento vertical para centrar la zona segura de 480 px.

@@ -16,7 +16,7 @@ Blackjack · Tragaperras · Ruleta · Vídeo póker · Rasca y gana · Texas Hol
 ## Tecnología
 
 - Flutter + Flame (Dart)
-- Lienzo pixel art de 270×480 con escalado entero
+- Pixel art con escalado entero que llena la pantalla (zona segura de 240×480)
 - Supabase (opcional, para cuentas y rankings)
 
 ## Instalar

@@ -6,7 +6,7 @@ import '../../core/pixel.dart';
 import '../ui/pixel_draw.dart';
 
 /// Panel de madera con un título y líneas de texto (ya cortadas a mano:
-/// en 270 px caben unos 38 caracteres por línea).
+/// en el ancho mínimo de 240 px caben unos 34 caracteres por línea).
 class TextPanel extends PositionComponent {
   TextPanel({
     required this.title,
