@@ -1,7 +1,8 @@
 name: Release
 
-# Publica un APK firmado al subir una etiqueta de versión, por ejemplo:
-#   git tag v0.1.0 && git push origin v0.1.0
+# Publica un APK firmado en GitHub Releases. Dos formas de lanzarlo:
+#   - Desde la web: Actions → Release → Run workflow → escribir la versión (0.1.0)
+#   - Desde la terminal: git tag v0.1.0 && git push origin v0.1.0
 #
 # Necesita estos secrets del repositorio (ver docs/RELEASES.md):
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
@@ -10,6 +11,14 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión a publicar, sin la "v" (por ejemplo 0.1.0)'
+        required: true
+
+env:
+  TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
 
 permissions:
   contents: write
@@ -60,14 +69,16 @@ jobs:
 
       - name: Compilar APK
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           flutter build apk --release \
             --build-name="$VERSION" \
             --build-number="${{ github.run_number }}"
-          mv build/app/outputs/flutter-apk/app-release.apk "bakuto-$GITHUB_REF_NAME.apk"
+          mv build/app/outputs/flutter-apk/app-release.apk "bakuto-$TAG.apk"
 
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
-          files: bakuto-${{ github.ref_name }}.apk
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          files: bakuto-${{ env.TAG }}.apk
           generate_release_notes: true

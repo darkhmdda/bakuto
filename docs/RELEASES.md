@@ -36,21 +36,23 @@ no deja instalar la actualización encima y el jugador pierde su partida guardad
    | `ANDROID_KEYSTORE_BASE64` | El contenido de `keystore.txt` |
    | `ANDROID_KEYSTORE_PASSWORD` | La contraseña del almacén |
    | `ANDROID_KEY_ALIAS` | `bakuto` |
-   | `ANDROID_KEY_PASSWORD` | La contraseña de la clave |
+   | `ANDROID_KEY_PASSWORD` | La misma contraseña (con Java moderno la clave y el almacén comparten contraseña) |
 
 4. Borra `keystore.txt`.
 
 ## Publicar una versión
 
-1. Sube `version:` en `pubspec.yaml` (por ejemplo, `0.2.0+2`) y haz commit.
-2. Crea y sube la etiqueta:
+**Desde la web (lo más fácil):** pestaña **Actions** → **Release** → **Run workflow** →
+escribe la versión (por ejemplo `0.2.0`) → **Run workflow**.
+
+**Desde la terminal:** crea y sube la etiqueta:
 
    ```bash
    git tag v0.2.0
    git push origin v0.2.0
    ```
 
-3. En unos minutos aparece la release en la pestaña **Releases**, con `bakuto-v0.2.0.apk`.
+En unos minutos aparece la release en la pestaña **Releases**, con `bakuto-v0.2.0.apk`.
 
 ## Instalar en el móvil
 
