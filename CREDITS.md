@@ -1,5 +1,8 @@
 # Créditos y licencias
 
+El código y el arte propios de Bakuto están bajo la PolyForm Strict License 1.0.0 (`LICENSE.md`).
+Los recursos de terceros de esta lista conservan su propia licencia.
+
 Todo recurso de terceros que entre en el juego se registra aquí, con su licencia.
 Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_scene.dart`).
 

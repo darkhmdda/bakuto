@@ -9,3 +9,6 @@
 - Todo asset de terceros va a `CREDITS.md` y a la pantalla de créditos.
 - Antes de hacer commit: `flutter analyze` y `flutter test` sin errores.
 - Plan de trabajo: `docs/ROADMAP.md` (marcar las casillas al terminar).
+- **README:** no actualizarlo con cada cambio. Se renueva cuando un bloque de cambios está terminado (por ejemplo, al cerrar una fase). Sus imágenes se regeneran con los scripts de `docs/readme/herramientas/` (instrucciones en cada script); todo lo que afirme debe comprobarse en el código.
+- **Licencia:** PolyForm Strict 1.0.0 (`LICENSE.md`, texto oficial sin modificar). Copyright © darkhmdda.
+- **Versiones:** el workflow `Android APK` compila en cada push a main; una Release solo se crea cuando se pide explícitamente (Run workflow con versión). No crear versiones solo por cambios de documentación.
