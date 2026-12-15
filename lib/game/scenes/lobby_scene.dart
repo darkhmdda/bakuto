@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 
 import '../../core/pixel.dart';
+import '../../core/sound.dart';
 import '../bakuto_game.dart';
 import '../ui/chip_counter.dart';
 import '../ui/night_backdrop.dart';
@@ -72,6 +73,7 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
       size: Vector2(buttonW, buttonH),
       position: Vector2((w - buttonW) / 2, y + 12),
       color: Palette.goldDark,
+      sound: Sfx.chipsStack,
       onPressed: game.wallet.claimDaily,
     );
     add(_refill);

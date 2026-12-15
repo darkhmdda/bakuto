@@ -4,6 +4,7 @@ import 'package:flame/game.dart';
 
 import '../core/pixel.dart';
 import '../core/settings.dart';
+import '../core/sound.dart';
 import '../core/wallet.dart';
 import 'scenes/credits_scene.dart';
 import 'scenes/disclaimer_scene.dart';
@@ -13,10 +14,15 @@ import 'scenes/settings_scene.dart';
 /// Juego raíz. Su tamaño es el del lienzo pixel (270×480…600); el escalado
 /// entero a la pantalla lo hace [PixelViewport].
 class BakutoGame extends FlameGame {
-  BakutoGame({required this.wallet, required this.settings});
+  BakutoGame({
+    required this.wallet,
+    required this.settings,
+    this.sounds = const SilentSoundPlayer(),
+  });
 
   final Wallet wallet;
   final Settings settings;
+  final SoundPlayer sounds;
   late final RouterComponent router;
 
   /// Inicio de la zona segura de 480 px dentro del lienzo.

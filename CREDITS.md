@@ -10,6 +10,12 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 | Silkscreen | Jason Kottke | SIL Open Font License 1.1 | `assets/fonts/OFL-Silkscreen.txt` |
 | DotGothic16 | Fontworks | SIL Open Font License 1.1 | `assets/fonts/OFL-DotGothic16.txt` |
 
+## Sonido
+
+| Recurso | Autor | Licencia | Archivo |
+|---|---|---|---|
+| Casino Audio 1.1 | Kenney (kenney.nl) | CC0 1.0 | `assets/audio/kenney_casino/License.txt` |
+
 ## Código
 
 | Recurso | Licencia |
@@ -17,6 +23,7 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 | Flutter | BSD-3-Clause |
 | Flame | MIT |
 | shared_preferences | BSD-3-Clause |
+| flame_audio (audioplayers) | MIT |
 
 ## Arte
 

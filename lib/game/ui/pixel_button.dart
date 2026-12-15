@@ -5,6 +5,7 @@ import 'package:flame/events.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/pixel.dart';
+import '../../core/sound.dart';
 import '../bakuto_game.dart';
 import 'pixel_draw.dart';
 
@@ -14,6 +15,7 @@ class PixelButton extends PositionComponent
   PixelButton({
     required this.label,
     required this.onPressed,
+    this.sound = Sfx.click,
     super.position,
     Vector2? size,
     this.color = Palette.lantern,
@@ -22,6 +24,9 @@ class PixelButton extends PositionComponent
   }) : super(size: size ?? Vector2(120, 20));
 
   final VoidCallback onPressed;
+
+  /// Efecto al pulsar; `null` para ninguno.
+  final Sfx? sound;
   final Color color;
   final String? badge;
   bool enabled;
@@ -81,7 +86,9 @@ class PixelButton extends PositionComponent
     if (!_pressed) return;
     _pressed = false;
     if (game.settings.vibration) HapticFeedback.selectionClick();
+    // Primero la acción: así, al activar el sonido en Ajustes, ya se oye.
     onPressed();
+    if (sound != null) game.sounds.play(sound!, volume: 0.6);
   }
 
   @override

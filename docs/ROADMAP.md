@@ -35,7 +35,7 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 - [x] Menú principal (el vestíbulo del garito) con las puertas de los juegos
 - [x] Monedero compartido (saldo guardado en el móvil) y recarga diaria
 - [x] Ajustes básicos (sonido, vibración) y vibración al pulsar
-- [ ] Gestor de sonido con los efectos CC0 de Kenney (falta añadir los archivos de audio)
+- [x] Gestor de sonido con los efectos CC0 de Kenney (Casino Audio)
 - [x] Componentes comunes: botón pixel, panel, contador de fichas
 - [ ] Selector de apuesta (se hace con el blackjack, que es el primero que lo usa)
 - [x] CI en GitHub Actions: `flutter analyze` + `flutter test`

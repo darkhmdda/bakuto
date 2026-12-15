@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'core/settings.dart';
+import 'core/sound.dart';
 import 'core/storage.dart';
 import 'core/wallet.dart';
 import 'game/bakuto_game.dart';
@@ -13,6 +14,13 @@ Future<void> main() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   final store = await PrefsStore.open();
-  final game = BakutoGame(wallet: Wallet(store), settings: Settings(store));
+  final settings = Settings(store);
+  final sounds = KenneySoundPlayer(settings);
+  sounds.preload().ignore(); // en segundo plano: no retrasa el arranque
+  final game = BakutoGame(
+    wallet: Wallet(store),
+    settings: settings,
+    sounds: sounds,
+  );
   runApp(BakutoApp(game: game));
 }
