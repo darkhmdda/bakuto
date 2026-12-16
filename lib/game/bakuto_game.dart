@@ -34,6 +34,10 @@ class BakutoGame extends FlameGame {
   final SoundPlayer sounds;
   late final RouterComponent router;
 
+  /// Píxeles físicos por píxel del juego (lo fija la app al colocar el
+  /// lienzo). Sirve para desplazar listas con suavidad, a píxel físico.
+  int pixelScale = 1;
+
   /// Inicio de la zona segura de 480 px dentro del lienzo.
   double get safeTop => ((size.y - kBaseHeight) / 2).floorToDouble();
 

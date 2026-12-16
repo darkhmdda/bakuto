@@ -94,14 +94,22 @@ class AboutList extends PositionComponent
 
   double get maxScroll => math.max(0, contentHeight - size.y);
 
+  /// Líneas ya cortadas de cada nota: medir texto es caro y antes se hacía
+  /// en cada fotograma.
+  final Map<String, List<String>> _wrapped = {};
+
   /// Corta [text] en líneas que caben junto a la viñeta.
-  List<String> _wrap(String text) {
+  List<String> _wrap(String text) => _wrapped[text] ??= _measureWrap(text);
+
+  List<String> _measureWrap(String text) {
     final maxW = size.x - 2 * _pad - 10;
+    // Un TextPaint aparte para medir, así no llena la caché del de pintar.
+    final measure = PixelFont.body();
     final out = <String>[];
     var line = '';
     for (final word in text.split(' ')) {
       final next = line.isEmpty ? word : '$line $word';
-      if (line.isNotEmpty && _text.getLineMetrics(next).width > maxW) {
+      if (line.isNotEmpty && measure.getLineMetrics(next).width > maxW) {
         out.add(line);
         line = word;
       } else {
@@ -114,9 +122,61 @@ class AboutList extends PositionComponent
 
   // --- Gestos -----------------------------------------------------------------
 
+  /// Velocidad del desplazamiento con inercia (píxeles del juego por segundo).
+  double velocity = 0;
+  bool _dragging = false;
+  double _clock = 0;
+  double _lastDrag = 0;
+
+  @override
+  void onDragStart(DragStartEvent event) {
+    super.onDragStart(event);
+    _dragging = true;
+    velocity = 0;
+    _lastDrag = _clock;
+  }
+
   @override
   void onDragUpdate(DragUpdateEvent event) {
-    scroll = (scroll - event.localDelta.y).clamp(0, maxScroll);
+    final dy = -event.localDelta.y;
+    scroll = (scroll + dy).clamp(0, maxScroll);
+    // Velocidad suavizada; varios eventos en el mismo fotograma cuentan como
+    // un intervalo mínimo para no disparar la cifra.
+    final dt = math.max(1 / 120, _clock - _lastDrag);
+    velocity = 0.6 * (dy / dt) + 0.4 * velocity;
+    _lastDrag = _clock;
+  }
+
+  @override
+  void onDragEnd(DragEndEvent event) {
+    super.onDragEnd(event);
+    _dragging = false;
+    // Si el dedo se paró antes de soltar, no hay inercia.
+    if (_clock - _lastDrag > 0.08) velocity = 0;
+    velocity = velocity.clamp(-1500, 1500);
+  }
+
+  @override
+  void onDragCancel(DragCancelEvent event) {
+    super.onDragCancel(event);
+    _dragging = false;
+    velocity = 0;
+  }
+
+  @override
+  void update(double dt) {
+    _clock += dt;
+    if (_dragging || velocity == 0) return;
+    final next = scroll + velocity * dt;
+    scroll = next.clamp(0, maxScroll);
+    velocity *= math.exp(-3.5 * dt);
+    if (velocity.abs() < 6 || scroll != next) velocity = 0;
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    // Tocar la lista frena la inercia.
+    velocity = 0;
   }
 
   @override
@@ -164,7 +224,10 @@ class AboutList extends PositionComponent
     final c = canvas;
     c.save();
     c.clipRect(Rect.fromLTWH(0, 0, size.x, size.y));
-    c.translate(0, -scroll.roundToDouble());
+    // Se desplaza a píxel físico (no a píxel del juego, que en un móvil son
+    // 3 o 4 físicos y daba saltos): todo se mueve junto y sigue nítido.
+    final k = game.pixelScale;
+    c.translate(0, -(scroll * k).roundToDouble() / k);
 
     // Cabecera: icono, nombre y versión.
     logo.render(

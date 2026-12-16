@@ -39,5 +39,24 @@ void main() {
     list.expanded.addAll(kChangelog.map((n) => n.version));
     expect(list.contentHeight, greaterThan(closed));
     expect(list.maxScroll, greaterThan(0));
+
+    // Un deslizamiento rápido hacia arriba: la lista sigue un poco sola
+    // después de soltar y luego se para.
+    await tester.fling(
+      find.byType(BakutoApp),
+      const Offset(0, -150),
+      1500,
+    );
+    final released = list.scroll;
+    expect(released, greaterThan(0));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(list.scroll, greaterThan(released));
+    for (var i = 0; i < 120; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(list.velocity, 0);
+    expect(list.scroll, lessThanOrEqualTo(list.maxScroll));
   });
 }

@@ -222,7 +222,7 @@ class _SideArea extends PositionComponent
   late final _label = PixelFont.body(
     color: side == ChohanSide.cho ? Palette.ink : Palette.paper,
   );
-  final _bet = PixelFont.body(color: Palette.ink);
+  final _bet = PixelFont.body(color: Palette.goldLight);
 
   @override
   Future<void> onLoad() async {
@@ -282,7 +282,15 @@ class _SideArea extends PositionComponent
         ? s.bets.value
         : (round != null && round.side == side ? round.bet : 0);
     if (bet > 0) {
-      Px.box(c, 14, 64, size.x - 28, 12, fill: Palette.gold);
+      Px.box(
+        c,
+        14,
+        63,
+        size.x - 28,
+        13,
+        fill: Palette.ink,
+        border: Palette.gold,
+      );
       Px.coin(c, 17, 66);
       _bet.render(
         c,

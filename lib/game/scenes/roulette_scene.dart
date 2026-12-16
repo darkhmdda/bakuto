@@ -703,6 +703,7 @@ class WheelOverlay extends PositionComponent
   bool get revealed => !visible || _revealed;
   final _big = PixelFont.title(color: Palette.paper, size: 32);
   final _text = PixelFont.body(color: Palette.paper);
+  final _wheelPaint = Paint()..filterQuality = FilterQuality.none;
   final _gold = PixelFont.body(color: Palette.goldLight);
   final _grey = PixelFont.body(color: Palette.greyLight);
 
@@ -789,11 +790,7 @@ class WheelOverlay extends PositionComponent
     final img = wheel.frames[k];
     final left = cx - wheel.radius;
     final topY = cy - 10 - wheel.radius;
-    c.drawImage(
-      img,
-      Offset(left, topY),
-      Paint()..filterQuality = FilterQuality.none,
-    );
+    c.drawImage(img, Offset(left, topY), _wheelPaint);
 
     // Bola: da vueltas al revés por la pista y cae en su casilla.
     final double angle;

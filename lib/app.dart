@@ -36,6 +36,7 @@ class _PixelViewportState extends State<PixelViewport> {
           // Tamaño en píxeles lógicos de Flutter que equivale a
           // `layout.scale` píxeles físicos por píxel del juego.
           final logicalScale = layout.scale / dpr;
+          widget.game.pixelScale = layout.scale;
           return Center(
             child: SizedBox(
               width: width * logicalScale,

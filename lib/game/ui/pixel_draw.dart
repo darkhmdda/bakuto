@@ -1,7 +1,7 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:flame/text.dart';
+import 'package:flutter/painting.dart';
 
 import '../../core/pixel.dart';
 
@@ -57,11 +57,44 @@ abstract final class Px {
   }
 }
 
+/// [TextPaint] que guarda la maquetación de hasta [capacity] textos.
+///
+/// El de Flame solo recuerda 10 y las pantallas pintan muchos más textos con
+/// el mismo estilo cada fotograma: al pasar de 10 se volvían a maquetar
+/// todos en cada fotograma, gastando CPU (y batería) sin necesidad.
+class PixelTextPaint extends TextPaint {
+  PixelTextPaint({super.style});
+
+  static const capacity = 256;
+  final Map<String, TextPainter> _cache = {};
+
+  @override
+  TextPainter toTextPainter(String text) {
+    final hit = _cache.remove(text);
+    if (hit != null) {
+      _cache[text] = hit; // al final: el más reciente
+      return hit;
+    }
+    final tp = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: textDirection,
+    )..layout();
+    _cache[text] = tp;
+    if (_cache.length > capacity) {
+      _cache.remove(_cache.keys.first)!.dispose();
+    }
+    return tp;
+  }
+
+  /// Textos maquetados ahora mismo (para los tests).
+  int get cached => _cache.length;
+}
+
 /// Fuentes del juego.
 abstract final class PixelFont {
   /// Texto general: Silkscreen, diseñada para 8 px.
-  static TextPaint body({Color color = Palette.paper, double size = 8}) =>
-      TextPaint(
+  static PixelTextPaint body({Color color = Palette.paper, double size = 8}) =>
+      PixelTextPaint(
         style: TextStyle(
           fontFamily: 'Silkscreen',
           fontSize: size,
@@ -70,12 +103,10 @@ abstract final class PixelFont {
       );
 
   /// Títulos y kanji: DotGothic16, diseñada para 16 px.
-  static TextPaint title({Color color = Palette.paper, double size = 16}) =>
-      TextPaint(
-        style: TextStyle(
-          fontFamily: 'DotGothic16',
-          fontSize: size,
-          color: color,
-        ),
-      );
+  static PixelTextPaint title({
+    Color color = Palette.paper,
+    double size = 16,
+  }) => PixelTextPaint(
+    style: TextStyle(fontFamily: 'DotGothic16', fontSize: size, color: color),
+  );
 }

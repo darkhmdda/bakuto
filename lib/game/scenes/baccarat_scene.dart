@@ -180,6 +180,7 @@ class _SpotArea extends PositionComponent
   final BaccaratSpot spot;
 
   final _label = PixelFont.body();
+  final _labelDark = PixelFont.body(color: Palette.ink);
   final _pays = PixelFont.body(color: Palette.greyLight);
   final _bet = PixelFont.body(color: Palette.ink);
 
@@ -207,10 +208,12 @@ class _SpotArea extends PositionComponent
     Px.rect(c, 1, 1, size.x - 2, size.y - 2, Palette.ink);
     Px.rect(c, 2, 2, size.x - 4, size.y - 4, Palette.feltDark);
     Px.rect(c, 2, 2, size.x - 4, 14, col);
-    (spot == BaccaratSpot.jugador || spot == BaccaratSpot.empate
-            ? PixelFont.body(color: Palette.ink)
-            : _label)
-        .render(c, spot.label, Vector2(size.x / 2, 9), anchor: Anchor.center);
+    (spot == BaccaratSpot.banca ? _label : _labelDark).render(
+      c,
+      spot.label,
+      Vector2(size.x / 2, 9),
+      anchor: Anchor.center,
+    );
     _pays.render(c, spot.pays, Vector2(size.x / 2, 26), anchor: Anchor.center);
 
     final stake = s.session.stakes[spot]!;
