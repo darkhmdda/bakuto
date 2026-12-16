@@ -12,11 +12,11 @@
 <img src="https://img.shields.io/badge/Android-APK-FF4FA3?style=flat-square&logo=android&logoColor=FF4FA3&labelColor=0B0A14" alt="Android">
 <img src="https://img.shields.io/badge/%2B18-sin%20dinero%20real-FF6B4A?style=flat-square&labelColor=0B0A14" alt="Para mayores de 18, sin dinero real">
 
-**Bakuto** (博徒) es un casino **simulado** para Android ambientado en un garito japonés nocturno, dibujado entero en **pixel art**: farolillos de papel, letreros de neón y fichas doradas. Se juega con fichas virtuales que **no se compran ni se canjean**. Solo para pasar el rato.
+**Bakuto** (博徒) es un casino **simulado** para Android ambientado en un garito japonés nocturno, dibujado entero en **pixel art**: farolillos de papel, letreros de neón y fichas doradas. Seis mesas ya abiertas: blackjack, tragaperras, ruleta, vídeo póker, rasca y gana y Texas Hold'em contra bots. Se juega con fichas virtuales que **no se compran ni se canjean**. Solo para pasar el rato.
 
 <br>
 
-<img src="docs/readme/vitrina.webp" alt="Tres pantallas de Bakuto en teléfonos: el aviso inicial, el vestíbulo del garito y los ajustes" width="100%">
+<img src="docs/readme/vitrina.webp" alt="Tres pantallas de Bakuto en teléfonos: una mano de blackjack con el modo consejo, el vestíbulo del garito y una mesa de Texas Hold'em contra bots" width="100%">
 
 </div>
 
@@ -43,13 +43,13 @@ Cada píxel del juego ocupa un bloque exacto de 3×3, 4×4 o 6×6 píxeles de tu
 <td width="50%" valign="top">
 
 ### 🪙 Fichas que nunca se acaban
-Empiezas con 1.000 fichas. Si bajas de esa cifra, una vez al día puedes recargar gratis hasta volver a 1.000. Tu saldo se guarda en el móvil.
+Empiezas con 1.000 fichas, compartidas por todas las mesas. Si bajas de esa cifra, una vez al día puedes recargar gratis hasta volver a 1.000. Tu saldo se guarda en el móvil.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🎲 Honesto de principio a fin
-Sin dinero real, sin compras, sin anuncios. Un aviso claro para mayores de 18 la primera vez que lo abres, siempre a mano desde Ajustes.
+Sin dinero real, sin compras, sin anuncios. Cada mesa enseña su RTP (lo que devuelve de media) y los pagos están comprobados con tests y simulaciones. Un aviso claro para mayores de 18 la primera vez que lo abres.
 
 </td>
 </tr>
@@ -57,13 +57,13 @@ Sin dinero real, sin compras, sin anuncios. Un aviso claro para mayores de 18 la
 <td width="50%" valign="top">
 
 ### 🔊 Suena a casino
-Clic de ficha en cada botón y un montón de fichas al recargar, con efectos de sonido libres. Vibración suave al pulsar. Se apagan desde Ajustes.
+Música de fondo compuesta para el juego, fichas, naipes y la bola de la ruleta con efectos de sonido libres, y vibración suave al pulsar. Música, sonido y vibración se apagan por separado en Ajustes.
 
 </td>
 <td width="50%" valign="top">
 
-### 📴 Sin conexión
-La versión publicada no pide permiso de Internet: todo ocurre en tu móvil, sin cuentas ni registros.
+### 🧠 Aprende jugando
+Modo consejo en el blackjack, entrenador que compara tu descarte en el vídeo póker con todas las robadas posibles y calculadora de probabilidades en el hold'em. Todo opcional.
 
 </td>
 </tr>
@@ -81,15 +81,19 @@ La versión publicada no pide permiso de Internet: todo ocurre en tu móvil, sin
 Bakuto se construye por fases: cada una termina con algo jugable en el móvil.
 El plan completo está en la [hoja de ruta](docs/ROADMAP.md).
 
-| Mesa | Qué se podrá hacer | Estado |
+<div align="center">
+<img src="docs/readme/mesas.webp" alt="Seis teléfonos con las mesas de Bakuto: blackjack, tragaperras de cinco rodillos, ruleta europea, vídeo póker con el entrenador, rasca y gana con premio y Texas Hold'em" width="100%">
+</div>
+
+| Mesa | Qué se puede hacer | Estado |
 |---|---|:---:|
-| 🏮 **Vestíbulo** | Saldo, recarga diaria, ajustes, aviso y créditos | ✅ Disponible |
-| 🃏 **Blackjack** | Pedir, plantarse, doblar, dividir y seguro, con modo consejo | 🛠️ Fase 1 |
-| 🍒 **Tragaperras** | Rodillos pixel con símbolos del garito y pagos documentados | ⏳ Fase 2 |
-| 🎡 **Ruleta** | Europea y americana, con tapete táctil | ⏳ Fase 3 |
-| 🂡 **Vídeo póker** | Jacks or Better con modo entrenador | ⏳ Fase 4 |
-| 🎟️ **Rasca y gana** | Se rasca por bloques de píxeles | ⏳ Fase 4 |
-| ♠️ **Texas Hold'em** | Mesa contra rivales controlados por el juego | ⏳ Fase 5 |
+| 🏮 **Vestíbulo** | Saldo, recarga diaria, ajustes, aviso, créditos y notas de versión | ✅ Disponible |
+| 🃏 **Blackjack** | Pedir, plantarse, doblar, dividir y seguro, con modo consejo | ✅ Disponible |
+| 🍒 **Tragaperras** | Clásica de 3 rodillos o de 5 rodillos y 5 líneas, con símbolos del garito | ✅ Disponible |
+| 🎡 **Ruleta** | Europea y americana, con tapete táctil, historial y estadísticas | ✅ Disponible |
+| 🂡 **Vídeo póker** | Jotas o más 9/6 con modo entrenador | ✅ Disponible |
+| 🎟️ **Rasca y gana** | Se rasca con el dedo, por bloques de píxeles | ✅ Disponible |
+| ♠️ **Texas Hold'em** | No limit contra cinco bots con estilos distintos | ✅ Disponible |
 | 🎲 **Chō‑han** | Par o impar con dos dados, el juego clásico de los bakuto | ⏳ Fase 6 |
 
 <details>
@@ -97,31 +101,62 @@ El plan completo está en la [hoja de ruta](docs/ROADMAP.md).
 
 <br>
 
-**Juego**
-- Vestíbulo con las puertas de las siete mesas (marcadas como *PRONTO* hasta que estén listas)
-- Monedero compartido por todos los juegos: 1.000 fichas al empezar
+**Monedero**
+- Un solo saldo para todas las mesas: 1.000 fichas al empezar
 - Recarga diaria gratuita hasta 1.000 fichas, solo si estás por debajo y una vez al día
+- Mientras Bakuto está en pruebas (versiones 0.x), la recarga da 100.000 fichas cada vez y sin límite, para poder probarlo todo; desde la 1.0 vuelve a ser la diaria
 - El saldo, los ajustes y el aviso aceptado se guardan en el móvil
+
+**Blackjack**
+- 6 barajas, el crupier se planta en todos los 17, el blackjack paga 3 a 2 y el seguro 2 a 1
+- Pedir, plantarse, doblar, dividir y seguro
+- Modo consejo con la estrategia básica (CONSEJO SÍ/NO)
+
+**Tragaperras**
+- Clásica de 3 rodillos con una línea (RTP 94,9 %)
+- De 5 rodillos y 5 líneas (RTP 94,7 %)
+- Tabla de pagos siempre a la vista y botón PARAR para frenar los rodillos
+
+**Ruleta**
+- Europea con un cero (RTP 97,3 %) y americana con doble cero (RTP 94,7 %)
+- Tapete táctil: plenos, caballos, transversales, cuadros, seisenas, docenas, columnas y suertes sencillas
+- Rueda pixel con bola, historial de los últimos números y estadísticas de la sesión
+
+**Vídeo póker**
+- Jotas o más con la tabla 9/6 (RTP 99,5 % jugando bien)
+- Modo entrenador: comprueba tu descarte contra todas las robadas posibles, te dice si era el mejor y te deja corregirlo
+
+**Rasca y gana**
+- Boleto de nueve casillas que se rasca con el dedo; tres iguales ganan
+- RTP 89 % y premio en un 45 % de los boletos
+
+**Texas Hold'em**
+- No limit a seis jugadores: tú contra cinco bots con estilos distintos (tiburón, roca, calculadora, loco y novato)
+- Tres mesas: ciegas 5/10, 25/50 y 100/200; te sientas con 100 ciegas grandes y al levantarte las fichas vuelven a tu saldo
+- Botes laterales, all‑in y showdown que destapa las manos una a una
+- Calculadora opcional: tu probabilidad de ganar y lo que te basta para que igualar compense
 
 **Aviso y transparencia**
 - Aviso obligatorio la primera vez: juego simulado, fichas sin valor, solo mayores de 18
 - El aviso se puede volver a leer desde Ajustes
-- Pantalla de créditos y licencias de fuentes y sonidos
+- Pantalla de créditos y licencias, y notas de cada versión en *Ajustes → Acerca de*
 
 **Pantalla**
 - Pixel art con escalado entero: ×3 en pantallas de 720 de ancho, ×4 en 1080 y ×6 en 1440
 - El escenario se amplía para llenar la pantalla; lo importante siempre queda centrado
 - Pantalla completa en vertical
-- Animaciones: estrellas, farolillos y cartel de neón con parpadeo
+- Animaciones: estrellas, farolillos y cartel de neón que titubea de vez en cuando
 
 **Sonido y tacto**
-- Efectos de fichas al pulsar botones y al recargar
+- Música de fondo propia, en bucle con fundido
+- Efectos de fichas, naipes y la bola de la ruleta
 - Vibración suave al pulsar
-- Sonido y vibración se activan o desactivan en Ajustes
+- Música, sonido y vibración se activan o desactivan por separado en Ajustes
 
 **Android**
 - El botón *Atrás* vuelve a la pantalla anterior; en el vestíbulo cierra el juego
 - La versión instalada se muestra en Ajustes
+- La versión publicada no pide permiso de Internet: sin cuentas ni registros
 - Cada versión nueva se instala encima de la anterior y conserva el saldo
 
 </details>
@@ -164,18 +199,21 @@ Acepta el aviso y entra al garito. Para actualizar, instala la versión nueva **
 flutter pub get
 flutter run                 # en un móvil o emulador
 flutter analyze             # revisión estática
-flutter test                # tests del monedero, el escalado y los sonidos
-flutter test tool/screenshot_test.dart   # capturas de todas las pantallas en build/screenshots/
+flutter test                # reglas, pagos y simulaciones de RTP de cada mesa, monedero, escalado y sonidos
+flutter test tool/screenshot_test.dart   # capturas de los menús en build/screenshots/
+flutter test tool/holdem_shots_test.dart # capturas de una mesa (hay uno por juego en tool/)
 ```
 
 **Estructura**
 
 ```
 lib/
-├─ core/        lógica sin interfaz: monedero, ajustes, escalado pixel, sonido
+├─ core/        sin interfaz: monedero, ajustes, escalado pixel, sonido, notas de versión
+├─ games/       reglas de cada juego en Dart puro (blackjack, tragaperras, ruleta,
+│               vídeo póker, rasca y gana, hold'em)
 └─ game/
-   ├─ scenes/   aviso, vestíbulo, ajustes y créditos
-   └─ ui/       botón pixel, contador de fichas, fondo nocturno
+   ├─ scenes/   una escena por pantalla: aviso, vestíbulo, ajustes, créditos y mesas
+   └─ ui/       botón pixel, selector de apuesta, naipes, rueda, símbolos, fondo nocturno
 ```
 
 **Compilaciones automáticas** (GitHub Actions)
@@ -222,7 +260,8 @@ Los recursos de terceros conservan sus propias licencias libres; la lista comple
 |---|---|
 | Fuentes Silkscreen y DotGothic16 | SIL Open Font License 1.1 |
 | Efectos de sonido *Casino Audio* (Kenney) | CC0 (dominio público) |
-| Flutter · Flame · shared_preferences · flame_audio | BSD‑3 · MIT · BSD‑3 · MIT |
+| Flutter · Flame · shared_preferences · flame_audio · url_launcher | BSD‑3 · MIT · BSD‑3 · MIT · BSD‑3 |
+| card_table_engine (blackjack y hold'em) · jacks-or-better (vídeo póker) | MIT · MIT |
 
 <br>
 
@@ -232,6 +271,6 @@ Los recursos de terceros conservan sus propias licencias libres; la lista comple
 
 **Bakuto** · *La casa siempre enciende los farolillos.*
 
-<sub>Las capturas usan un saldo de demostración (12.450 fichas) inventado para la ocasión.</sub>
+<sub>Las capturas usan saldos de demostración y partidas generadas con semillas fijas, inventados para la ocasión.</sub>
 
 </div>

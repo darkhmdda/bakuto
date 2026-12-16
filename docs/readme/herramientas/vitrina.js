@@ -1,7 +1,12 @@
-// Monta las capturas de build/readme/ en marcos de teléfono con Playwright.
-// Salida: build/readme/vitrina.png y nitidez.png (después se pasan a WebP).
+// Monta las capturas de build/readme/ y build/screenshots/ en marcos de
+// teléfono con Playwright.
+// Salida: build/readme/vitrina.png, mesas.png y nitidez.png (después se pasan
+// a WebP).
 //
-// Uso (desde la raíz del repo, tras capturas_test.dart):
+// Uso (desde la raíz del repo, tras capturas_test.dart y las capturas de las
+// mesas, que salen de tool/*_shots_test.dart):
+//   for t in blackjack slots roulette video_poker scratch holdem; do
+//     flutter test tool/${t}_shots_test.dart; done
 //   python3 -I docs/readme/herramientas/zoom.py
 //   node docs/readme/herramientas/vitrina.js
 //   python3 -I docs/readme/herramientas/webp.py
@@ -11,6 +16,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '../../..');
 const build = path.join(root, 'build/readme');
+const shots = path.join(root, 'build/screenshots');
 const font = path.join(root, 'assets/fonts/Silkscreen-Regular.ttf');
 
 const css = `
@@ -48,16 +54,36 @@ function stars(n, seed) {
     `<i style="left:${Math.floor(r() * 1600)}px;top:${Math.floor(r() * 900)}px"></i>`).join('');
 }
 
-function phone({ img, x, y, w, rot = 0, glow = 'rgba(255,79,163,.45)', z = 1 }) {
+function phone({ img, x, y, w, rot = 0, glow = 'rgba(255,79,163,.45)', z = 1, dir = build }) {
   const h = Math.round(w * 2400 / 1080);
   return `<div class="phone" style="left:${x}px;top:${y}px;width:${w + 28}px;height:${h + 28}px;
-    transform:rotate(${rot}deg);--glow:${glow};z-index:${z}"><img src="file://${build}/${img}"></div>`;
+    transform:rotate(${rot}deg);--glow:${glow};z-index:${z}"><img src="file://${dir}/${img}"></div>`;
 }
 
 const vitrina = `<style>${css}</style><div class="stars">${stars(60, 7)}</div>
-${phone({ img: 'aviso.png', x: 250, y: 150, w: 300, rot: -9, glow: 'rgba(255,79,163,.45)' })}
-${phone({ img: 'ajustes.png', x: 1022, y: 150, w: 300, rot: 9, glow: 'rgba(79,227,255,.45)' })}
+${phone({ img: 'bj_1080x2400_consejo.png', dir: shots, x: 250, y: 150, w: 300, rot: -9, glow: 'rgba(255,79,163,.45)' })}
+${phone({ img: 'holdem_1080x2400_showdown.png', dir: shots, x: 1022, y: 150, w: 300, rot: 9, glow: 'rgba(79,227,255,.45)' })}
 ${phone({ img: 'vestibulo.png', x: 605, y: 70, w: 350, rot: 0, glow: 'rgba(232,178,58,.55)', z: 3 })}`;
+
+// Las seis mesas en fila, cada una con su nombre debajo.
+const mesasLista = [
+  ['bj_1080x2400_consejo.png', 'BLACKJACK', 'rgba(255,79,163,.40)'],
+  ['slots_1080x2400_5_premio.png', 'TRAGAPERRAS', 'rgba(232,178,58,.45)'],
+  ['roulette_1080x2400_resultado.png', 'RULETA', 'rgba(79,227,255,.40)'],
+  ['vp_1080x2400_entrenador.png', 'VÍDEO PÓKER', 'rgba(255,79,163,.40)'],
+  ['rasca_1080x2400_premio.png', 'RASCA Y GANA', 'rgba(232,178,58,.45)'],
+  ['holdem_1080x2400_flop.png', "HOLD'EM", 'rgba(79,227,255,.40)'],
+];
+const mw = 205, gap = 28;
+const mx0 = Math.round((1600 - (mesasLista.length * (mw + 28) + (mesasLista.length - 1) * gap)) / 2);
+const mesas = `<style>${css}</style><div class="stars">${stars(60, 11)}</div>
+<div class="title" style="top:60px;font-size:40px;color:#FFE08A">LAS MESAS DEL GARITO</div>
+${mesasLista.map(([img, name, glow], i) => {
+    const x = mx0 + i * (mw + 28 + gap);
+    const h = Math.round(mw * 2400 / 1080);
+    return phone({ img, dir: shots, x, y: 160, w: mw, glow }) +
+      `<div class="label" style="left:${x - 20}px;width:${mw + 68}px;top:${160 + h + 56}px">${name}</div>`;
+  }).join('')}`;
 
 // Mismo vestíbulo en tres resoluciones, con lupa sobre el cartel.
 const tel = (img, x, label, sub) => {
@@ -83,7 +109,7 @@ ${tel('qhd.png', 790, '1440 × 3200', 'CADA PÍXEL = 6×6')}
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
-  for (const [name, html] of [['vitrina', vitrina], ['nitidez', nitidez]]) {
+  for (const [name, html] of [['vitrina', vitrina], ['mesas', mesas], ['nitidez', nitidez]]) {
     const file = path.join(build, `_${name}.html`);
     fs.writeFileSync(file, `<!doctype html><html><body>${html}</body></html>`);
     await page.goto('file://' + file);
