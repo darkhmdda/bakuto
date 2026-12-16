@@ -19,6 +19,9 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 |---|---|---|---|
 | Casino Audio 1.1 | Kenney (kenney.nl) | CC0 1.0 | `assets/audio/kenney_casino/License.txt` |
 
+La música de fondo (`assets/audio/musica/garito.ogg`) es una composición propia del
+proyecto, sintetizada con `tool/musica.py`; no usa muestras ni melodías de terceros.
+
 ## Código
 
 | Recurso | Licencia |
@@ -28,6 +31,7 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 | shared_preferences | BSD-3-Clause |
 | flame_audio (audioplayers) | MIT |
 | card_table_engine (reglas del blackjack), de abdiCobos | MIT |
+| url_launcher (abrir la página de versiones) | BSD-3-Clause |
 
 ## Arte
 

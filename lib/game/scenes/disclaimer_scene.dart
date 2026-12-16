@@ -20,7 +20,7 @@ class DisclaimerScene extends Component with HasGameReference<BakutoGame> {
       TextPanel(
         title: '注意 · AVISO',
         position: Vector2(10, top + 60),
-        size: Vector2(w - 20, 230),
+        width: w - 20,
         lines: const [
           'BAKUTO ES UN JUEGO DE CASINO',
           'SIMULADO, SOLO PARA ENTRETENERSE.',

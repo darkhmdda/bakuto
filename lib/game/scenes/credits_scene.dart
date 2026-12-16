@@ -13,40 +13,42 @@ class CreditsScene extends Component with HasGameReference<BakutoGame> {
     final w = game.size.x;
 
     add(NightBackdrop(lanterns: false));
-    add(
-      TextPanel(
-        title: 'CRÉDITOS',
-        position: Vector2(10, top + 40),
-        size: Vector2(w - 20, 260),
-        lines: const [
-          'BAKUTO',
-          'UN JUEGO DE DARKHMDDA',
-          '',
-          'FUENTES',
-          'SILKSCREEN - JASON KOTTKE',
-          '  SIL OPEN FONT LICENSE 1.1',
-          'DOTGOTHIC16 - FONTWORKS',
-          '  SIL OPEN FONT LICENSE 1.1',
-          '',
-          'SONIDO: CASINO AUDIO - KENNEY',
-          '  CC0 (DOMINIO PÚBLICO)',
-          '',
-          'MOTOR',
-          'FLUTTER (BSD-3) Y FLAME (MIT)',
-          'CARD_TABLE_ENGINE - ABDICOBOS',
-          '  MIT',
-          '',
-          'ARTE PIXEL Y CÓDIGO: PROPIOS',
-          'LISTA COMPLETA EN CREDITS.MD',
-        ],
-      ),
+    const lines = [
+      'BAKUTO',
+      'UN JUEGO DE DARKHMDDA',
+      '',
+      'FUENTES (SIL OPEN FONT LICENSE)',
+      'SILKSCREEN - JASON KOTTKE',
+      'DOTGOTHIC16 - FONTWORKS',
+      '',
+      'SONIDO',
+      'CASINO AUDIO - KENNEY (CC0)',
+      '',
+      'MÚSICA',
+      'COMPOSICIÓN PROPIA',
+      '',
+      'MOTOR Y LIBRERÍAS',
+      'FLUTTER (BSD-3), FLAME (MIT)',
+      'CARD_TABLE_ENGINE (MIT)',
+      '  DE ABDICOBOS',
+      'URL_LAUNCHER, SHARED_PREFS (BSD-3)',
+      '',
+      'ARTE PIXEL Y CÓDIGO: PROPIOS',
+      'LISTA COMPLETA EN CREDITS.MD',
+    ];
+    final panel = TextPanel(
+      title: 'CRÉDITOS',
+      position: Vector2(10, top + 24),
+      width: w - 20,
+      lines: lines,
     );
+    add(panel);
     const bw = 190.0;
     add(
       PixelButton(
         label: 'VOLVER',
         size: Vector2(bw, 22),
-        position: Vector2((w - bw) / 2, top + 320),
+        position: Vector2((w - bw) / 2, panel.position.y + panel.size.y + 12),
         onPressed: game.router.pop,
       ),
     );

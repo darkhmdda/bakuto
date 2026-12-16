@@ -9,6 +9,7 @@ import '../ui/pixel_draw.dart';
 
 class SettingsScene extends Component with HasGameReference<BakutoGame> {
   late PixelButton _sound;
+  late PixelButton _music;
   late PixelButton _vibration;
 
   @override
@@ -25,45 +26,60 @@ class SettingsScene extends Component with HasGameReference<BakutoGame> {
         text: '設定 · AJUSTES',
         textRenderer: PixelFont.title(color: Palette.goldLight),
         anchor: Anchor.center,
-        position: Vector2(w / 2, top + 70),
+        position: Vector2(w / 2, top + 60),
       ),
     );
 
     _sound = PixelButton(
       label: '',
       size: Vector2(bw, 22),
-      position: Vector2(x, top + 120),
+      position: Vector2(x, top + 100),
       color: Palette.wood,
       onPressed: () => s.sound = !s.sound,
+    );
+    _music = PixelButton(
+      label: '',
+      size: Vector2(bw, 22),
+      position: Vector2(x, top + 128),
+      color: Palette.wood,
+      onPressed: () => s.music = !s.music,
     );
     _vibration = PixelButton(
       label: '',
       size: Vector2(bw, 22),
-      position: Vector2(x, top + 150),
+      position: Vector2(x, top + 156),
       color: Palette.wood,
       onPressed: () => s.vibration = !s.vibration,
     );
     addAll([
       _sound,
+      _music,
       _vibration,
+      PixelButton(
+        label: 'ACERCA DE',
+        size: Vector2(bw, 22),
+        position: Vector2(x, top + 200),
+        color: Palette.wood,
+        onPressed: () => game.router.pushNamed('about'),
+      ),
       PixelButton(
         label: 'VER AVISO',
         size: Vector2(bw, 22),
-        position: Vector2(x, top + 200),
+        position: Vector2(x, top + 228),
         color: Palette.wood,
         onPressed: () => game.router.pushNamed('disclaimer'),
       ),
       PixelButton(
         label: 'CRÉDITOS Y LICENCIAS',
         size: Vector2(bw, 22),
-        position: Vector2(x, top + 230),
+        position: Vector2(x, top + 256),
         color: Palette.wood,
         onPressed: () => game.router.pushNamed('credits'),
       ),
       PixelButton(
         label: 'VOLVER',
         size: Vector2(bw, 22),
-        position: Vector2(x, top + 290),
+        position: Vector2(x, top + 300),
         onPressed: game.router.pop,
       ),
       TextComponent(
@@ -78,6 +94,7 @@ class SettingsScene extends Component with HasGameReference<BakutoGame> {
   @override
   void update(double dt) {
     _sound.label = 'SONIDO: ${game.settings.sound ? 'SÍ' : 'NO'}';
+    _music.label = 'MÚSICA: ${game.settings.music ? 'SÍ' : 'NO'}';
     _vibration.label = 'VIBRACIÓN: ${game.settings.vibration ? 'SÍ' : 'NO'}';
   }
 }

@@ -121,7 +121,9 @@ Se elige según las ganas; no hace falta hacerlas todas.
 ## Fase 8: Pulido y lanzamiento en GitHub
 
 - [x] Icono adaptativo pixel: el farolillo del logo, también temático (`tool/icono_app.py`)
-- [ ] Pantalla de carga, música y transiciones
+- [x] Música de fondo propia en bucle, con ajuste MÚSICA (`tool/musica.py`)
+- [x] Acerca de: versión, enlace a las descargas y notas de cada versión
+- [ ] Pantalla de carga y transiciones
 - [ ] Pruebas en varios tamaños de pantalla y en móviles modestos
 - [ ] Página del repo: capturas, GIF de juego e instrucciones de instalación
 - [ ] Notas de versión claras en cada release

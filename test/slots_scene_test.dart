@@ -80,4 +80,72 @@ void main() {
       }
     }
   });
+
+  testWidgets('PARAR frena los rodillos enseguida y no lanza otra tirada', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(720, 1604);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    final store = MemoryStore();
+    final wallet = Wallet(store);
+    final game = BakutoGame(
+      wallet: wallet,
+      settings: Settings(store)..disclaimerAccepted = true,
+    );
+    await tester.pumpWidget(BakutoApp(game: game));
+    Future<void> wait(int n) async {
+      for (var i = 0; i < n; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await wait(5);
+    for (final five in [false, true]) {
+      for (var seed = 0; seed < 10; seed++) {
+        game.router.pushRoute(
+          flame.Route(() => SlotsScene(random: Random(seed), fiveReels: five)),
+          name: 'parar$five$seed',
+        );
+        await wait(3);
+        final scene = game.router.children
+            .expand((r) => r.children)
+            .whereType<SlotsScene>()
+            .last;
+        scene.spin();
+        await wait(3);
+        scene.spin(); // PARAR
+        scene.spin(); // un segundo toque no cambia nada
+        // 4 escalones de 0,12 s + 0,35 s de frenada: para en menos de 1 s.
+        var frames = 0;
+        while (scene.spinning && frames < 40) {
+          await wait(1);
+          frames++;
+        }
+        expect(frames, lessThanOrEqualTo(20), reason: 'semilla $seed');
+        final strips = five ? VideoSlotMachine.strips : SlotMachine.strips;
+        final SlotSpin result = five
+            ? VideoSlotMachine(
+                Wallet(MemoryStore()),
+                random: Random(seed),
+              ).spin(2)!
+            : SlotMachine(
+                Wallet(MemoryStore()),
+                random: Random(seed),
+              ).spin(10)!;
+        for (var i = 0; i < strips.length; i++) {
+          final (sym, y) = scene.symbolAt(i, 1);
+          expect(sym, strips[i][result.stops[i] % strips[i].length]);
+          expect(y, SlotsScene.cell);
+        }
+        // Un toque tardío en PARAR, justo al parar, no gasta otra apuesta.
+        final balance = wallet.balance;
+        scene.spin();
+        expect(scene.spinning, isFalse);
+        expect(wallet.balance, balance);
+        game.router.pop();
+        await wait(2);
+      }
+    }
+  });
 }

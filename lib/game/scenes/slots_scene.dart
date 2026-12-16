@@ -14,7 +14,7 @@ import '../ui/pixel_button.dart';
 import '../ui/pixel_draw.dart';
 import '../ui/slot_art.dart';
 
-enum _ReelMode { stopped, spinning, coasting, braking }
+enum _ReelMode { stopped, spinning, braking }
 
 /// Un rodillo en pantalla. [pos] es la posición en píxeles de la fila de
 /// arriba dentro de la tira (cada símbolo ocupa [SlotsScene.cell] px); al
@@ -67,7 +67,13 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
   /// El resultado ya se ve (los tres rodillos pararon).
   bool _shown = true;
   double _spinTime = 0;
-  bool _hurry = false;
+
+  /// Momento (en [_spinTime]) en que se pulsó PARAR, o `null`.
+  double? _hurryAt;
+
+  /// Tiempo desde que se vio el último resultado: evita que un toque tardío
+  /// en PARAR lance otra tirada sin querer.
+  double _sinceReveal = 1;
   double _flash = 0;
 
   late double _top;
@@ -144,12 +150,16 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     _switch.label = five ? '3 RODILLOS' : '5 RODILLOS';
   }
 
+  /// Los rodillos están girando (aún no se ve el resultado).
+  bool get spinning => !_shown;
+
   /// Botón GIRAR: tira, o si ya giran, los hace parar antes.
   void spin() {
     if (!_shown) {
-      _hurry = true;
+      _hurryAt ??= _spinTime;
       return;
     }
+    if (_sinceReveal < 0.35) return;
     final SlotSpin? result = _five
         ? video.spin(_bet.value ~/ VideoSlotMachine.lines.length)
         : machine.spin(_bet.value);
@@ -157,7 +167,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     game.sounds.play(Sfx.chipsHandle);
     _result = result;
     _shown = false;
-    _hurry = false;
+    _hurryAt = null;
     _spinTime = 0;
     // El premio ya está en el monedero, pero no se enseña hasta que paren.
     _counter.hidden = result.win;
@@ -169,6 +179,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
   @override
   void update(double dt) {
     _flash += dt;
+    _sinceReveal += dt;
     if (!_shown) {
       _spinTime += dt;
       for (var i = 0; i < _reels.length; i++) {
@@ -179,7 +190,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     _bet.enabled = _shown;
     _switch.enabled = _shown;
     _spin.label = _shown ? 'GIRAR' : 'PARAR';
-    _spin.enabled = !_shown || _bet.value > 0;
+    _spin.enabled = _shown ? _bet.value > 0 : _hurryAt == null;
   }
 
   void _updateReel(int i, double dt) {
@@ -189,29 +200,27 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
         return;
       case _ReelMode.spinning:
         r.pos -= speed * dt;
-        // Cada rodillo empieza a parar después que el anterior, nunca antes.
+        // Cada rodillo para a su hora (antes si se pulsó PARAR), y nunca
+        // antes de que el anterior haya empezado a frenar.
+        final hurry = _hurryAt;
+        var due = 0.6 + 0.35 * i;
+        if (hurry != null) due = math.min(due, hurry + 0.12 * i);
         final prevBraking =
             i == 0 ||
             _reels[i - 1].mode == _ReelMode.braking ||
             _reels[i - 1].mode == _ReelMode.stopped;
-        final due = _hurry || _spinTime >= 0.6 + 0.35 * i;
-        if (due && prevBraking) {
-          // Seguir a la misma velocidad hasta el punto exacto desde el que,
-          // frenando [brake] px, la posición elegida queda en la línea.
+        if (_spinTime >= due && prevBraking) {
+          // El rodillo va tan rápido que se ve borroso: se coloca ya a
+          // [brake] px de su posición sorteada y frena desde ahí, así para
+          // siempre a tiempo (antes seguía girando hasta casi un segundo).
           final stop = _result!.stops[i];
           final goal = ((stop - 1) % r.strip.length) * cell;
-          final ahead = (r.pos - brake - goal) % r.length;
+          final from = goal + brake + (r.pos / r.length).floor() * r.length;
           r
-            ..brakeFrom = r.pos - ahead
-            ..target = r.brakeFrom - brake
-            ..mode = _ReelMode.coasting;
-        }
-      case _ReelMode.coasting:
-        r.pos -= speed * dt;
-        if (r.pos <= r.brakeFrom) {
-          r
-            ..brakeT = (r.brakeFrom - r.pos) / speed
-            ..pos = r.brakeFrom
+            ..brakeFrom = from
+            ..pos = from
+            ..target = from - brake
+            ..brakeT = 0
             ..mode = _ReelMode.braking;
         }
       case _ReelMode.braking:
@@ -230,6 +239,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
 
   void _reveal() {
     _shown = true;
+    _sinceReveal = 0;
     _counter.hidden = 0;
     _flash = 0;
     if ((_result?.win ?? 0) > 0) game.sounds.play(Sfx.chipsStack);

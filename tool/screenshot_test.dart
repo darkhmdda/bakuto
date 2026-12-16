@@ -25,7 +25,13 @@ void main() {
     '1080x2400': (Size(1080, 2400), 2.625),
   };
   for (final MapEntry(key: device, value: (size, dpr)) in devices.entries) {
-    for (final route in ['disclaimer', 'lobby', 'settings', 'credits']) {
+    for (final route in [
+      'disclaimer',
+      'lobby',
+      'settings',
+      'credits',
+      'about',
+    ]) {
       testWidgets('shot $device $route', (tester) async {
         await tester.runAsync(() async {
           await loadFont('Silkscreen', 'assets/fonts/Silkscreen-Regular.ttf');
@@ -48,9 +54,13 @@ void main() {
         for (var i = 0; i < 10; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-        if (route == 'settings' || route == 'credits') {
+        if (route == 'settings' || route == 'credits' || route == 'about') {
           game.router.pushNamed(route);
           for (var i = 0; i < 10; i++) {
+            // Deja terminar cargas reales de assets (el icono de Acerca de).
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 20)),
+            );
             await tester.pump(const Duration(milliseconds: 50));
           }
         }

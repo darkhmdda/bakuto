@@ -8,12 +8,15 @@ import '../ui/pixel_draw.dart';
 /// Panel de madera con un título y líneas de texto (ya cortadas a mano:
 /// en el ancho mínimo de 240 px caben unos 34 caracteres por línea).
 class TextPanel extends PositionComponent {
+  /// El alto se calcula a partir de las líneas: el texto nunca se sale.
   TextPanel({
     required this.title,
     required this.lines,
     super.position,
-    required Vector2 size,
-  }) : super(size: size);
+    required double width,
+  }) : super(size: Vector2(width, heightFor(lines.length)));
+
+  static double heightFor(int lines) => 38 + lines * lineHeight + 6;
 
   final String title;
   final List<String> lines;

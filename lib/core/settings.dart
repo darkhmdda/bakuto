@@ -8,6 +8,7 @@ class Settings extends ChangeNotifier {
 
   static const _kSound = 'settings.sound';
   static const _kVibration = 'settings.vibration';
+  static const _kMusic = 'settings.music';
   static const _kDisclaimer = 'settings.disclaimerAccepted';
   static const _kBlackjackAdvice = 'settings.blackjackAdvice';
 
@@ -15,6 +16,10 @@ class Settings extends ChangeNotifier {
 
   bool get sound => _store.getBool(_kSound) ?? true;
   set sound(bool value) => _write(_kSound, value);
+
+  /// Música de fondo (aparte de los efectos de sonido).
+  bool get music => _store.getBool(_kMusic) ?? true;
+  set music(bool value) => _write(_kMusic, value);
 
   bool get vibration => _store.getBool(_kVibration) ?? true;
   set vibration(bool value) => _write(_kVibration, value);
