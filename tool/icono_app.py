@@ -8,6 +8,7 @@ Genera en android/app/src/main/res:
     1 dp por píxel (×2, ×3 y ×4 exactos en xhdpi, xxhdpi y xxxhdpi), centrado
     en los 108 dp del icono adaptativo y dentro del círculo visible de 72 dp.
   - mipmap-*/ic_launcher.png: icono clásico para Android 7 o anterior.
+  - mipmap-*/launch_logo.png: los dados de la pantalla de carga (128 dp).
 
 Uso: python3 -I tool/icono_app.py
 """
@@ -58,6 +59,8 @@ for name, d in DENSITIES.items():
     placed(logo, legacy, N * k if k else int(legacy * 0.95)).save(
         folder / 'ic_launcher.png'
     )
+    # Pantalla de carga: el logo a 2 dp por píxel (128 dp).
+    placed(logo, round(128 * d), round(2 * N * d)).save(folder / 'launch_logo.png')
     for old in folder.glob('ic_logo_*.png'):
         old.unlink()
 
