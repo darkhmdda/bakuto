@@ -53,7 +53,8 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 - [x] Reglas visibles (3:2, el crupier se planta en 17)
 - [x] Modo consejo opcional: muestra la jugada de estrategia básica
 - [x] Tests y simulación de RTP (estrategia básica: ~99,6 % en 4 millones de manos)
-- [ ] Probarlo en el móvil real
+- [x] Probarlo en el móvil real (v0.2.0)
+- [x] Icono de la app: el farolillo del logo (adaptativo y temático), con `tool/icono_app.py`
 
 Reglas de la casa (`lib/games/blackjack/blackjack_session.dart`): 6 barajas, se baraja
 de nuevo cuando queda 1/4 del sabot, el crupier se planta en todos los 17 y mira si tiene
