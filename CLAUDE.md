@@ -11,4 +11,5 @@
 - Plan de trabajo: `docs/ROADMAP.md` (marcar las casillas al terminar).
 - **README:** no actualizarlo con cada cambio. Se renueva cuando un bloque de cambios está terminado (por ejemplo, al cerrar una fase). Sus imágenes se regeneran con los scripts de `docs/readme/herramientas/` (instrucciones en cada script); todo lo que afirme debe comprobarse en el código.
 - **Licencia:** PolyForm Strict 1.0.0 (`LICENSE.md`, texto oficial sin modificar). Copyright © darkhmdda.
-- **Versiones:** el workflow `Android APK` compila en cada push a main; una Release solo se crea cuando se pide explícitamente (Run workflow con versión). No crear versiones solo por cambios de documentación.
+- **Versiones:** el workflow `Android APK` compila en cada push a main (APK de prueba en Artifacts). No crear versiones solo por cambios de documentación.
+- **Ciclo de trabajo hasta la v1.0:** al terminar cada fase del ROADMAP se publica una **pre-release** (Run workflow con versión `0.x.0` y novedades; antes de 1.0.0 sale como pre-release sola). El usuario la prueba en su móvil y cuenta lo que encuentre: se corrige (nueva pre-release `0.x.y` si hace falta) y solo cuando diga que está todo bien se pasa a la fase siguiente. Al completar el ROADMAP, v1.0.0 estable.

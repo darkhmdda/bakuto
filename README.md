@@ -4,7 +4,7 @@
 
 <br>
 
-<a href="https://github.com/darkhmdda/bakuto/releases/latest"><img src="https://img.shields.io/github/v/release/darkhmdda/bakuto?style=for-the-badge&label=DESCARGAR%20APK&logo=android&logoColor=white&color=C8283A&labelColor=0B0A14" alt="Descargar el APK"></a>
+<a href="https://github.com/darkhmdda/bakuto/releases"><img src="https://img.shields.io/github/v/release/darkhmdda/bakuto?include_prereleases&style=for-the-badge&label=DESCARGAR%20APK&logo=android&logoColor=white&color=C8283A&labelColor=0B0A14" alt="Descargar el APK"></a>
 
 <a href="LICENSE.md"><img src="https://img.shields.io/badge/licencia-PolyForm%20Strict%201.0.0-4A2C22?style=flat-square&labelColor=0B0A14" alt="Licencia PolyForm Strict 1.0.0"></a>
 <img src="https://img.shields.io/badge/Flutter-3.50-4FE3FF?style=flat-square&logo=flutter&logoColor=4FE3FF&labelColor=0B0A14" alt="Flutter 3.50">
@@ -135,7 +135,7 @@ El plan completo está en la [hoja de ruta](docs/ROADMAP.md).
 <td width="33%" valign="top" align="center">
 
 ### 1 · Descarga
-Abre las [**Releases**](https://github.com/darkhmdda/bakuto/releases/latest) desde el móvil y descarga el archivo **`.apk`** de la última versión.
+Abre las [**Releases**](https://github.com/darkhmdda/bakuto/releases) desde el móvil y descarga el archivo **`.apk`** de la última versión.
 
 </td>
 <td width="33%" valign="top" align="center">

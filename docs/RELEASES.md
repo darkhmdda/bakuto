@@ -69,6 +69,11 @@ git push origin v0.2.0
 
 En unos minutos aparece la release en la pestaña **Releases**, con `Bakuto-0.2.0.apk`.
 
+**Pre-releases:** mientras el juego esté en desarrollo (versiones `0.x`, o con sufijo como
+`1.1.0-beta`), la release se marca sola como **pre-release** y su título lleva "(prueba)".
+Desde la `1.0.0` salen como versiones normales. El campo opcional **novedades** del
+Run workflow se añade a las notas.
+
 ## Instalar en el móvil
 
 1. Desde el móvil, abre la release en GitHub y descarga el `.apk`.

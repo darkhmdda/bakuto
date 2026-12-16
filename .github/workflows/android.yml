@@ -19,7 +19,11 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versión a publicar como Release (ej. 0.2.0). Vacío = solo compilar.'
+        description: 'Versión a publicar como Release (ej. 0.2.0). Vacío = solo compilar. Antes de 1.0.0 sale como pre-release.'
+        required: false
+        default: ''
+      novedades:
+        description: 'Novedades de la versión (opcional, se añade a las notas).'
         required: false
         default: ''
 
@@ -72,6 +76,13 @@ jobs:
           # +100: las primeras versiones (v0.1.0, v0.1.1) salieron de otro workflow
           # con números bajos; así este siempre va por delante.
           echo "code=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_OUTPUT"
+          # Hasta la v1.0 (o con sufijo, ej. 1.1.0-beta) las versiones son de prueba.
+          name=$(grep '^name=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
+          if [[ "$name" == 0.* || "$name" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Preparar la clave de firma
         if: github.event_name != 'pull_request'
@@ -122,11 +133,27 @@ jobs:
         if: github.event_name != 'pull_request' && steps.version.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          NOVEDADES: ${{ inputs.novedades }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
+          extra=()
+          title="Bakuto ${{ steps.version.outputs.tag }}"
+          intro=""
+          if [[ "$PRERELEASE" == true ]]; then
+            extra+=(--prerelease)
+            title="$title (prueba)"
+            intro="> Versión de prueba: el juego sigue en desarrollo hacia la v1.0."
+          fi
+          if [[ -n "$NOVEDADES" ]]; then
+            intro="$intro"$'\n\n'"## Novedades"$'\n\n'"$NOVEDADES"
+          fi
           gh release create "${{ steps.version.outputs.tag }}" Bakuto-*.apk \
+            "${extra[@]}" \
             --target "$GITHUB_SHA" \
-            --title "Bakuto ${{ steps.version.outputs.tag }}" \
-            --notes "## Instalar en Android
+            --title "$title" \
+            --notes "$intro
+
+          ## Instalar en Android
 
           1. Descarga **Bakuto-${{ steps.version.outputs.name }}.apk** (abajo, en *Assets*).
           2. Ábrelo en el móvil. Si Android lo pide, permite *instalar apps de origen desconocido* para tu navegador o gestor de archivos.
