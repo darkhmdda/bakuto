@@ -20,7 +20,7 @@ const List<GameDoor> kGameDoors = [
   (label: 'RULETA', route: 'roulette'),
   (label: 'VÍDEO PÓKER', route: 'videopoker'),
   (label: 'RASCA Y GANA', route: 'scratch'),
-  (label: "TEXAS HOLD'EM", route: null),
+  (label: "TEXAS HOLD'EM", route: 'holdem'),
   (label: 'CHO-HAN', route: null),
 ];
 

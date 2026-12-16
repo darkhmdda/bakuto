@@ -73,4 +73,23 @@ void main() {
   test('las compilaciones locales y los tests usan la recarga normal', () {
     expect(Wallet(MemoryStore()).testing, isFalse);
   });
+
+  test('mesa de póker: sentarse, levantarse y recuperar si se cierra', () {
+    final w = wallet();
+    expect(w.sitDown(1500), isFalse);
+    expect(w.sitDown(500), isTrue);
+    expect(w.balance, 500);
+    expect(w.atTable, 500);
+    w.updateTable(730);
+    w.standUp(730);
+    expect(w.balance, 1230);
+    expect(w.atTable, 0);
+
+    // La app se cierra con 420 fichas en la mesa: vuelven al abrirla.
+    w.sitDown(500);
+    w.updateTable(420);
+    final again = wallet();
+    expect(again.balance, 730 + 420);
+    expect(again.atTable, 0);
+  });
 }

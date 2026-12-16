@@ -96,11 +96,11 @@ memoria entre tiradas. Los tests comprueban que lo que se ve es el resultado sor
 
 ## Fase 5: Texas Hold'em contra bots
 
-- [ ] Mesa de 6 jugadores no‑limit con `card_table_engine`
-- [ ] Bots con personalidades distintas
-- [ ] Botes laterales, all‑in y showdown animado
-- [ ] Calculadora de probabilidades opcional (paquete `poker`)
-- [ ] Ajuste de UI para que la mesa se lea bien en 240×480
+- [x] Mesa de 6 jugadores no‑limit con `card_table_engine`
+- [x] Bots con personalidades distintas
+- [x] Botes laterales, all‑in y showdown animado
+- [x] Calculadora de probabilidades opcional (Monte Carlo de `card_table_engine`; no hizo falta el paquete `poker`)
+- [x] Ajuste de UI para que la mesa se lea bien en 240×480
 
 ## Fase 6: Mesas extra
 

@@ -16,6 +16,13 @@ class Wallet extends ChangeNotifier {
     : _clock = clock ?? DateTime.now,
       testing = testing ?? kTestBuild {
     _balance = _store.getInt(_kBalance) ?? startingBalance;
+    // Fichas que se quedaron en una mesa (la app se cerró sin levantarse):
+    // vuelven al monedero.
+    final left = _store.getInt(_kTable) ?? 0;
+    if (left > 0) {
+      _store.setInt(_kTable, 0);
+      _set(_balance + left);
+    }
   }
 
   static const int startingBalance = 1000;
@@ -27,6 +34,7 @@ class Wallet extends ChangeNotifier {
 
   static const _kBalance = 'wallet.balance';
   static const _kLastRefill = 'wallet.lastRefillDay';
+  static const _kTable = 'wallet.atTable';
 
   final KeyValueStore _store;
   final DateTime Function() _clock;
@@ -68,6 +76,30 @@ class Wallet extends ChangeNotifier {
     _store.setString(_kLastRefill, _today);
     _set(dailyRefillTarget);
     return added;
+  }
+
+  // --- Mesas con fichas propias (póker) --------------------------------------
+
+  /// Fichas sentadas en una mesa: salen del saldo y vuelven al levantarse.
+  int get atTable => _store.getInt(_kTable) ?? 0;
+
+  /// Se sienta con [amount] fichas. `false` si no alcanza.
+  bool sitDown(int amount) {
+    if (!tryBet(amount)) return false;
+    _store.setInt(_kTable, atTable + amount);
+    return true;
+  }
+
+  /// Apunta cuántas fichas tienes delante (por si la app se cierra).
+  void updateTable(int stack) {
+    if (stack < 0) throw ArgumentError.value(stack, 'stack');
+    _store.setInt(_kTable, stack);
+  }
+
+  /// Se levanta con [stack] fichas, que vuelven al saldo.
+  void standUp(int stack) {
+    _store.setInt(_kTable, 0);
+    credit(stack);
   }
 
   String get _today {

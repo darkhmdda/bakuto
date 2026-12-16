@@ -30,10 +30,10 @@ proyecto, sintetizada con `tool/musica.py`; no usa muestras ni melodías de terc
 | Flame | MIT |
 | shared_preferences | BSD-3-Clause |
 | flame_audio (audioplayers) | MIT |
-| card_table_engine (reglas del blackjack), de abdiCobos | MIT |
+| card_table_engine (reglas del blackjack y del hold'em, bots y cálculo de probabilidades), de abdiCobos | MIT |
 | url_launcher (abrir la página de versiones) | BSD-3-Clause |
 | jacks-or-better, de Joel Bartlett (murbar): evaluación de manos y analizador exacto del vídeo póker, portados a Dart en `lib/games/video_poker/` | MIT |
 
 ## Arte
 
-El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, rueda y tapete de la ruleta, cartas grandes del vídeo póker, boleto de rasca y gana, icono, fondos) está dibujado por código en el propio proyecto.
+El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, rueda y tapete de la ruleta, cartas grandes del vídeo póker, boleto de rasca y gana, mesa de hold'em, icono, fondos) está dibujado por código en el propio proyecto.

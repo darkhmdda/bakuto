@@ -10,6 +10,7 @@ import 'scenes/about_scene.dart';
 import 'scenes/blackjack_scene.dart';
 import 'scenes/credits_scene.dart';
 import 'scenes/disclaimer_scene.dart';
+import 'scenes/holdem_scene.dart';
 import 'scenes/lobby_scene.dart';
 import 'scenes/scratch_scene.dart';
 import 'scenes/settings_scene.dart';
@@ -50,6 +51,7 @@ class BakutoGame extends FlameGame {
         'roulette': Route(RouletteScene.new),
         'videopoker': Route(VideoPokerScene.new),
         'scratch': Route(ScratchScene.new),
+        'holdem': Route(HoldemScene.new, maintainState: false),
         'settings': Route(SettingsScene.new, maintainState: false),
         'credits': Route(CreditsScene.new, maintainState: false),
         'about': Route(AboutScene.new, maintainState: false),

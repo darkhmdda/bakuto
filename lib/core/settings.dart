@@ -12,6 +12,7 @@ class Settings extends ChangeNotifier {
   static const _kDisclaimer = 'settings.disclaimerAccepted';
   static const _kBlackjackAdvice = 'settings.blackjackAdvice';
   static const _kPokerTrainer = 'settings.pokerTrainer';
+  static const _kHoldemCalc = 'settings.holdemCalc';
 
   final KeyValueStore _store;
 
@@ -36,6 +37,10 @@ class Settings extends ChangeNotifier {
   /// Modo entrenador del vídeo póker: avisa si el descarte no era el óptimo.
   bool get pokerTrainer => _store.getBool(_kPokerTrainer) ?? false;
   set pokerTrainer(bool value) => _write(_kPokerTrainer, value);
+
+  /// Calculadora de probabilidades del Texas Hold'em.
+  bool get holdemCalc => _store.getBool(_kHoldemCalc) ?? false;
+  set holdemCalc(bool value) => _write(_kHoldemCalc, value);
 
   void _write(String key, bool value) {
     _store.setBool(key, value);
