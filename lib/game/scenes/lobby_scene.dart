@@ -7,23 +7,75 @@ import '../../core/pixel.dart';
 import '../../core/sound.dart';
 import '../bakuto_game.dart';
 import '../ui/chip_counter.dart';
+import '../ui/game_tile.dart';
 import '../ui/night_backdrop.dart';
 import '../ui/pixel_button.dart';
 import '../ui/pixel_draw.dart';
 
-/// Un juego del vestíbulo. `route == null` significa "todavía no disponible".
-typedef GameDoor = ({String label, String? route});
+/// Un juego del vestíbulo: su nombre (una o dos líneas), la ruta, la
+/// ilustración del puesto y el color de su cortina.
+typedef GameDoor = ({
+  List<String> lines,
+  String route,
+  TileArt art,
+  Color curtain,
+});
 
 const List<GameDoor> kGameDoors = [
-  (label: 'BLACKJACK', route: 'blackjack'),
-  (label: 'TRAGAPERRAS', route: 'slots'),
-  (label: 'RULETA', route: 'roulette'),
-  (label: 'VÍDEO PÓKER', route: 'videopoker'),
-  (label: 'RASCA Y GANA', route: 'scratch'),
-  (label: 'KENO', route: 'keno'),
-  (label: "TEXAS HOLD'EM", route: 'holdem'),
-  (label: 'BACCARAT', route: 'baccarat'),
-  (label: 'CHO-HAN', route: 'chohan'),
+  (
+    lines: ['BLACKJACK'],
+    route: 'blackjack',
+    art: TileArt.blackjack,
+    curtain: Palette.lantern,
+  ),
+  (
+    lines: ['TRAGA-', 'PERRAS'],
+    route: 'slots',
+    art: TileArt.slots,
+    curtain: Palette.neonPink,
+  ),
+  (
+    lines: ['RULETA'],
+    route: 'roulette',
+    art: TileArt.roulette,
+    curtain: Palette.felt,
+  ),
+  (
+    lines: ['VÍDEO', 'PÓKER'],
+    route: 'videopoker',
+    art: TileArt.videoPoker,
+    curtain: Palette.dusk,
+  ),
+  (
+    lines: ['RASCA', 'Y GANA'],
+    route: 'scratch',
+    art: TileArt.scratch,
+    curtain: Palette.goldDark,
+  ),
+  (
+    lines: ['KENO'],
+    route: 'keno',
+    art: TileArt.keno,
+    curtain: Palette.lanternDark,
+  ),
+  (
+    lines: ['TEXAS', "HOLD'EM"],
+    route: 'holdem',
+    art: TileArt.holdem,
+    curtain: Palette.feltDark,
+  ),
+  (
+    lines: ['BACCARAT'],
+    route: 'baccarat',
+    art: TileArt.baccarat,
+    curtain: Palette.nightBlue,
+  ),
+  (
+    lines: ['CHO-HAN'],
+    route: 'chohan',
+    art: TileArt.chohan,
+    curtain: Palette.lantern,
+  ),
 ];
 
 /// Vestíbulo del garito: cartel de neón, saldo y puertas a los juegos.
@@ -49,33 +101,36 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
 
     add(NeonSign(position: Vector2(w / 2, top + 72)));
 
-    const buttonW = 190.0;
-    const buttonH = 22.0;
-    const gap = 5.0;
-    var y = top + 130;
-    for (final door in kGameDoors) {
-      final route = door.route;
+    // Nueve puestos en 3×3, cada uno con su escena animada.
+    const gap = 6.0;
+    final gx = ((w - 3 * GameTile.w - 2 * gap) / 2).floorToDouble();
+    for (var i = 0; i < kGameDoors.length; i++) {
+      final door = kGameDoors[i];
       add(
-        PixelButton(
-          label: door.label,
-          size: Vector2(buttonW, buttonH),
-          position: Vector2((w - buttonW) / 2, y),
-          enabled: route != null,
-          badge: route == null ? 'PRONTO' : null,
-          onPressed: () {
-            if (route != null) game.router.pushNamed(route);
-          },
+        GameTile(
+          lines: door.lines,
+          art: door.art,
+          curtain: door.curtain,
+          // Cada puesto empieza en otro punto de su animación.
+          phase: i * 0.77,
+          position: Vector2(
+            gx + (i % 3) * (GameTile.w + gap),
+            top + 118 + (i ~/ 3) * (GameTile.h + 4),
+          ),
+          onPressed: () => game.router.pushNamed(door.route),
         ),
       );
-      y += buttonH + gap;
     }
+    final y = top + 118 + 3 * (GameTile.h + 4);
+    const buttonW = 190.0;
+    const buttonH = 22.0;
 
     _refill = PixelButton(
       label: game.wallet.testing
           ? 'RECARGA DE PRUEBA +100.000'
           : 'RECARGA DIARIA',
       size: Vector2(buttonW, buttonH),
-      position: Vector2((w - buttonW) / 2, y + 12),
+      position: Vector2((w - buttonW) / 2, y + 2),
       color: Palette.goldDark,
       sound: Sfx.chipsStack,
       onPressed: game.wallet.claimDaily,

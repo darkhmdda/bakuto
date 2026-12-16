@@ -40,4 +40,4 @@ sintetizados con `tool/efectos.py`.
 
 ## Arte
 
-El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, rueda y tapete de la ruleta, cartas grandes del vídeo póker, boleto de rasca y gana, mesa de hold'em, cubilete y dados del chō-han, mesa de baccarat, tablero y bolas del keno, icono, fondos) está dibujado por código en el propio proyecto.
+El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, rueda y tapete de la ruleta, cartas grandes del vídeo póker, boleto de rasca y gana, mesa de hold'em, cubilete y dados del chō-han, mesa de baccarat, tablero y bolas del keno, puestos animados del vestíbulo, icono de los dados, fondos) está dibujado por código en el propio proyecto.

@@ -453,7 +453,7 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
     }
     if (mine > 0) {
       game.sounds.play(Sfx.chipsStack);
-      game.sounds.play(Sfx.premio, volume: 0.7);
+      game.fanfare();
     }
     if (s.myStack == 0) {
       message2 = 'TE HAS QUEDADO SIN FICHAS';

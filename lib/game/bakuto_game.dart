@@ -20,6 +20,7 @@ import 'scenes/settings_scene.dart';
 import 'scenes/roulette_scene.dart';
 import 'scenes/slots_scene.dart';
 import 'scenes/video_poker_scene.dart';
+import 'ui/effects.dart';
 
 /// Juego raíz. Su tamaño es el del lienzo pixel (desde 240×480); el escalado
 /// entero a la pantalla lo hace [PixelViewport].
@@ -68,6 +69,19 @@ class BakutoGame extends FlameGame {
       },
     );
     add(router);
+    add(_blinds);
+  }
+
+  final _blinds = SceneBlinds();
+  String? _route;
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    // Cada cambio de pantalla abre las persianas.
+    final name = router.currentRoute.name;
+    if (_route != null && name != _route) _blinds.start();
+    _route = name;
   }
 
   /// Botón "atrás" de Android. Devuelve `true` si lo gestionó el juego.
@@ -87,10 +101,13 @@ class BakutoGame extends FlameGame {
     if (payout <= 0) return;
     sounds.play(Sfx.chipsStack);
     if (payout <= stake) return; // recuperar la apuesta no es un premio
-    sounds.play(
-      payout >= 10 * stake ? Sfx.premioGordo : Sfx.premio,
-      volume: 0.7,
-    );
+    fanfare(big: payout >= 10 * stake);
+  }
+
+  /// Melodía de premio y lluvia de fichas.
+  void fanfare({bool big = false}) {
+    sounds.play(big ? Sfx.premioGordo : Sfx.premio, volume: 0.7);
+    if (isMounted) add(CoinBurst(count: big ? 40 : 14));
   }
 
   void goBack() {
