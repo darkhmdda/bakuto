@@ -106,4 +106,26 @@ void main() {
     expect(w.canClaimDaily, isFalse);
     expect(w.claimDaily(), 0);
   });
+
+  test(
+    'al pasar a la 1.0 un saldo de pruebas se ajusta a 5.000 una sola vez',
+    () {
+      final store = MemoryStore();
+      final pruebas = Wallet(store, testing: true);
+      pruebas.claimDaily();
+      pruebas.claimDaily();
+      expect(pruebas.balance, greaterThan(200000));
+
+      final v1 = Wallet(store, testing: false);
+      expect(v1.balance, Wallet.postTestCap);
+      v1.credit(20000); // lo que se gane después es tuyo
+      expect(Wallet(store, testing: false).balance, Wallet.postTestCap + 20000);
+    },
+  );
+
+  test('un saldo normal no se toca al pasar a la 1.0', () {
+    final store = MemoryStore();
+    Wallet(store, testing: true).credit(1500);
+    expect(Wallet(store, testing: false).balance, 2500);
+  });
 }

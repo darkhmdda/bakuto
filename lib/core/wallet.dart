@@ -23,11 +23,20 @@ class Wallet extends ChangeNotifier {
       _store.setInt(_kTable, 0);
       _set(_balance + left);
     }
+    // Al pasar a la 1.0 se ajustan una sola vez los saldos inflados por las
+    // recargas de prueba (100.000 fichas cada una) a [postTestCap].
+    if (!this.testing && _store.getInt(_kTestCapDone) == null) {
+      _store.setInt(_kTestCapDone, 1);
+      if (_balance > postTestCap) _set(postTestCap);
+    }
   }
 
   static const int startingBalance = 1000;
   static const int dailyRefillTarget = 1000;
   static const int testerRefill = 100000;
+
+  /// Saldo máximo con el que se queda quien venga de las versiones de prueba.
+  static const int postTestCap = 5000;
 
   /// Recarga de pruebas: sin límite y de [testerRefill] fichas.
   final bool testing;
@@ -35,6 +44,7 @@ class Wallet extends ChangeNotifier {
   static const _kBalance = 'wallet.balance';
   static const _kLastRefill = 'wallet.lastRefillDay';
   static const _kTable = 'wallet.atTable';
+  static const _kTestCapDone = 'wallet.ajustePruebas';
 
   final KeyValueStore _store;
   final DateTime Function() _clock;
