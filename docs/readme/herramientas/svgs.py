@@ -97,7 +97,7 @@ def banner():
 
     # Etiquetas en "pastillas"
     tags = [('ANDROID', CYAN), ('PIXEL ART', PINK), ('SIN DINERO REAL', GOLD),
-            ('+18', LANTERN_GLOW), ('EN DESARROLLO', GREY)]
+            ('+18', LANTERN_GLOW), ('VERSIÓN 1.0', GREY)]
     pills, px_ = [], tx + 4
     for label, color in tags:
         tw = width_of(SILK, label, 16, 1)
