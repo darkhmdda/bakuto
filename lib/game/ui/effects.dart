@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -10,14 +11,62 @@ import 'pixel_draw.dart';
 /// van por encima de todas las pantallas usan la misma y se añaden después.
 const int kOverlayPriority = 0x7FFFFFFF;
 
-/// Persianas de tinta que se abren al cambiar de pantalla (0,3 s): un corte
-/// seco se ve brusco y una animación pixel encaja con el resto del juego.
-/// Solo dibuja; no recibe toques.
-class SceneBlinds extends PositionComponent with HasGameReference {
-  SceneBlinds() : super(priority: kOverlayPriority);
+/// Transición entre pantallas: la nueva aparece desde la noche con un
+/// tramado ordenado (Bayer 4×4) en celdas de 4 píxeles, como las fundidas
+/// de las consolas antiguas.
+class SceneFade extends PositionComponent with HasGameReference {
+  SceneFade() : super(priority: kOverlayPriority);
 
-  static const duration = 0.3;
-  static const bands = 12;
+  static const duration = 0.32;
+
+  /// Umbral de cada celda del bloque de 4×4.
+  static const _bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  static const _cell = 4.0;
+  static final _identity = Float64List.fromList([
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+  ]);
+
+  /// Un mosaico de 16×16 por nivel (0 a 16 celdas tapadas), hecho una vez.
+  static final List<Paint> _levels = List.generate(17, (level) {
+    final rec = PictureRecorder();
+    final c = Canvas(rec);
+    for (var n = 0; n < 16; n++) {
+      if (_bayer[n] < level) {
+        Px.rect(
+          c,
+          (n % 4) * _cell,
+          (n ~/ 4) * _cell,
+          _cell,
+          _cell,
+          Palette.ink,
+        );
+      }
+    }
+    final tile = rec.endRecording().toImageSync(16, 16);
+    return Paint()
+      ..shader = ImageShader(
+        tile,
+        TileMode.repeated,
+        TileMode.repeated,
+        _identity,
+        filterQuality: FilterQuality.none,
+      );
+  });
 
   double _t = duration;
 
@@ -33,15 +82,14 @@ class SceneBlinds extends PositionComponent with HasGameReference {
   @override
   void render(Canvas canvas) {
     if (_t >= duration) return;
-    final w = game.size.x;
-    final h = game.size.y;
-    final bandH = (h / bands).ceilToDouble();
-    for (var i = 0; i < bands; i++) {
-      // Cada banda se abre un poco después que la de arriba.
-      final p = ((_t / duration) * 1.6 - i * 0.6 / bands).clamp(0.0, 1.0);
-      final cover = (bandH * (1 - p)).roundToDouble();
-      if (cover > 0) Px.rect(canvas, 0, i * bandH, w, cover, Palette.ink);
-    }
+    // Suave al final: las últimas celdas tardan un poco más en irse.
+    final p = 1 - math.pow(1 - _t / duration, 2);
+    final level = (16 * (1 - p)).ceil().clamp(0, 16);
+    if (level == 0) return;
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, game.size.x, game.size.y),
+      _levels[level],
+    );
   }
 }
 

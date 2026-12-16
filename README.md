@@ -29,7 +29,7 @@
 <td width="50%" valign="top">
 
 ### 🏮 Un garito con alma
-Cielo nocturno con estrellas que parpadean, farolillos rojos que laten y un cartel de neón **博徒** que de vez en cuando falla, como los de verdad. Cada mesa es un puesto con su cortina *noren* y una escena animada del juego; al cambiar de pantalla bajan unas persianas y al cobrar un premio llueven fichas.
+Cielo nocturno con estrellas que parpadean, farolillos rojos que laten y un cartel de neón **博徒** que de vez en cuando falla, como los de verdad. Cada mesa es un puesto con su cortina *noren* y una escena animada del juego; cada pantalla aparece con un fundido tramado y al cobrar un premio llueven fichas.
 
 </td>
 <td width="50%" valign="top">
@@ -179,8 +179,8 @@ La [hoja de ruta](docs/ROADMAP.md) recoge lo hecho y las posibles mejoras futura
 - El escenario se amplía para llenar la pantalla; lo importante siempre queda centrado
 - Pantalla completa en vertical
 - Pantalla de carga nocturna con los dados del icono, sin destello blanco al abrir
-- Vestíbulo con nueve puestos animados, uno por mesa
-- Animaciones: estrellas, farolillos, cartel de neón que titubea, persianas entre pantallas y lluvia de fichas al cobrar
+- Vestíbulo con nueve puestos animados, uno por mesa, y la insignia de tu rango (al tocarla se abren los logros)
+- Animaciones: estrellas, farolillos, cartel de neón que titubea, fundido tramado entre pantallas y lluvia de fichas al cobrar
 
 **Sonido y tacto**
 - Música de fondo propia, en bucle con fundido

@@ -77,7 +77,7 @@ class BakutoGame extends FlameGame {
       },
     );
     add(router);
-    add(_blinds);
+    add(_fade);
     add(toast);
   }
 
@@ -99,15 +99,15 @@ class BakutoGame extends FlameGame {
     }
   }
 
-  final _blinds = SceneBlinds();
+  final _fade = SceneFade();
   String? _route;
 
   @override
   void update(double dt) {
     super.update(dt);
-    // Cada cambio de pantalla abre las persianas.
+    // Cada cambio de pantalla aparece con un fundido tramado.
     final name = router.currentRoute.name;
-    if (_route != null && name != _route) _blinds.start();
+    if (_route != null && name != _route) _fade.start();
     _route = name;
   }
 

@@ -9,6 +9,9 @@ Genera en android/app/src/main/res:
     en los 108 dp del icono adaptativo y dentro del círculo visible de 72 dp.
   - mipmap-*/ic_launcher.png: icono clásico para Android 7 o anterior.
   - mipmap-*/launch_logo.png: los dados de la pantalla de carga (128 dp).
+  - drawable/splash_logo.xml: los dados en vectorial (un rectángulo por tramo
+    de píxeles) para la pantalla de carga de Android 12 o más, con margen para
+    que la máscara circular del sistema no los corte.
 
 Uso: python3 -I tool/icono_app.py
 """
@@ -77,6 +80,38 @@ for old in (RES / 'mipmap-anydpi-v26').glob('ic_logo_*.xml'):
 bg = RES / 'values/ic_launcher_background.xml'
 if bg.exists():
     bg.unlink()
+
+# Pantalla de carga de Android 12+: el sistema enseña el icono en 240 dp y solo
+# deja ver el círculo central de 2/3. Con un lienzo de 136 unidades, el
+# cuadrado de 64 del logo (diagonal 90,5) cabe entero en ese círculo (90,7).
+V = 136
+off = (V - N) // 2
+paths = {}
+for y in range(N):
+    x = 0
+    while x < N:
+        r, g, b, a = logo.getpixel((x, y))
+        if not a:
+            x += 1
+            continue
+        s0 = x
+        while x < N and logo.getpixel((x, y)) == (r, g, b, a):
+            x += 1
+        color = f'#FF{r:02X}{g:02X}{b:02X}'
+        paths.setdefault(color, []).append(
+            f'M{s0 + off},{y + off}h{x - s0}v1h-{x - s0}z')
+vector = (
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<!-- Generado por tool/icono_app.py: los dados del logo en vectorial. -->\n'
+    '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+    '    android:width="240dp" android:height="240dp"\n'
+    f'    android:viewportWidth="{V}" android:viewportHeight="{V}">\n'
+    + ''.join(f'    <path android:fillColor="{c}" android:pathData="{"".join(d)}" />\n'
+              for c, d in paths.items())
+    + '</vector>\n'
+)
+(RES / 'drawable').mkdir(exist_ok=True)
+(RES / 'drawable/splash_logo.xml').write_text(vector)
 
 # El logo dentro del juego (Acerca de).
 logo.save(ROOT / 'assets/images/logo.png')

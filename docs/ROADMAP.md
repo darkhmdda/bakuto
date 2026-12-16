@@ -121,7 +121,7 @@ Se elige según las ganas; no hace falta hacerlas todas.
 - [x] Icono adaptativo pixel: los dados del chō-han en perspectiva, también temático (`tool/icono_app.py`)
 - [x] Música de fondo propia en bucle, con ajuste MÚSICA (`tool/musica.py`)
 - [x] Acerca de: versión, enlace a las descargas y notas de cada versión
-- [x] Pantalla de carga y transiciones (pantalla de carga nocturna con los dados y persianas entre pantallas)
+- [x] Pantalla de carga y transiciones (pantalla de carga nocturna con los dados y fundido tramado entre pantallas)
 - [x] Pruebas en varios tamaños de pantalla y en móviles modestos (capturas de 480×800 a 1440×3200 y textos cacheados para gastar menos)
 - [x] Página del repo: capturas, banner animado e instrucciones de instalación (sin GIF: el banner SVG animado hace ese papel)
 - [x] Notas de versión claras en cada release

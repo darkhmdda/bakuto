@@ -2,8 +2,10 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
+import 'package:flame/events.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../bakuto_game.dart';
 import '../ui/chip_counter.dart';
@@ -81,7 +83,6 @@ const List<GameDoor> kGameDoors = [
 /// Vestíbulo del garito: cartel de neón, saldo y puertas a los juegos.
 class LobbyScene extends Component with HasGameReference<BakutoGame> {
   late PixelButton _refill;
-  late TextComponent _rank;
 
   @override
   Future<void> onLoad() async {
@@ -109,13 +110,13 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
       ),
     );
     add(
-      _rank = TextComponent(
-        textRenderer: PixelFont.body(color: Palette.greyLight),
-        position: Vector2(8, top + 26),
+      RankBadge(
+        position: Vector2(8, top + 28),
+        onPressed: () => game.router.pushNamed('logros'),
       ),
     );
 
-    add(NeonSign(position: Vector2(w / 2, top + 72)));
+    add(NeonSign(position: Vector2(w / 2, top + 86)));
 
     // Nueve puestos en 3×3, cada uno con su escena animada.
     const gap = 6.0;
@@ -131,13 +132,13 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
           phase: i * 0.77,
           position: Vector2(
             gx + (i % 3) * (GameTile.w + gap),
-            top + 118 + (i ~/ 3) * (GameTile.h + 4),
+            top + 130 + (i ~/ 3) * (GameTile.h + 4),
           ),
           onPressed: () => game.router.pushNamed(door.route),
         ),
       );
     }
-    final y = top + 118 + 3 * (GameTile.h + 4);
+    final y = top + 130 + 3 * (GameTile.h + 4);
     const buttonW = 190.0;
     const buttonH = 22.0;
 
@@ -158,7 +159,7 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
         text: 'SIN DINERO REAL · SOLO +18',
         textRenderer: PixelFont.body(color: Palette.grey),
         anchor: Anchor.bottomCenter,
-        position: Vector2(w / 2, top + kBaseHeight - 8),
+        position: Vector2(w / 2, top + kBaseHeight - 3),
       ),
     );
   }
@@ -166,8 +167,68 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
   @override
   void update(double dt) {
     _refill.enabled = game.wallet.canClaimDaily;
-    final rank = 'RANGO ${game.progress.rank.title}';
-    if (_rank.text != rank) _rank.text = rank;
+  }
+}
+
+/// Insignia del rango en el vestíbulo: medalla y nombre con el color de cada
+/// rango, que cambia al subir. Al tocarla se abren los logros.
+class RankBadge extends PositionComponent
+    with TapCallbacks, HasGameReference<BakutoGame> {
+  RankBadge({required this.onPressed, super.position})
+    : super(size: Vector2(80, 18));
+
+  final VoidCallback onPressed;
+
+  /// Color de cada rango, de novato a oyabun.
+  static const colors = [
+    Palette.paper,
+    Palette.neonCyan,
+    Palette.lanternGlow,
+    Palette.neonPink,
+    Palette.gold,
+    Palette.goldLight,
+  ];
+
+  static final _names = [for (final c in colors) PixelFont.body(color: c)];
+
+  @override
+  void onTapUp(TapUpEvent event) {
+    game.sounds.play(Sfx.click, volume: 0.6);
+    onPressed();
+  }
+
+  @override
+  void update(double dt) {
+    final i = kRanks.indexOf(game.progress.rank);
+    final textW = _names[i]
+        .getLineMetrics(game.progress.rank.title)
+        .width
+        .ceilToDouble();
+    size.x = 24 + textW;
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final i = kRanks.indexOf(game.progress.rank);
+    final color = colors[i];
+    final w = size.x;
+    // Placa con contorno de tinta y borde del color del rango.
+    Px.rect(canvas, 0, 0, w, 18, Palette.ink);
+    Px.rect(canvas, 1, 1, w - 2, 16, color);
+    Px.rect(canvas, 2, 2, w - 4, 14, Palette.dusk);
+    Px.rect(canvas, 2, 2, w - 4, 1, Palette.nightBlue);
+    // Medalla dorada con cinta y una estrella del color del rango.
+    Px.rect(canvas, 6, 2, 2, 5, Palette.neonPink);
+    Px.rect(canvas, 10, 2, 2, 5, Palette.neonCyan);
+    Px.disc(canvas, 9, 10, 5, Palette.ink);
+    Px.disc(canvas, 9, 10, 4, Palette.gold);
+    Px.rect(canvas, 6, 8, 2, 2, Palette.goldLight);
+    // Estrella del color del rango.
+    Px.rect(canvas, 8, 8, 3, 5, Palette.ink);
+    Px.rect(canvas, 7, 9, 5, 3, Palette.ink);
+    Px.rect(canvas, 9, 8, 1, 5, color);
+    Px.rect(canvas, 7, 10, 5, 1, color);
+    _names[i].render(canvas, game.progress.rank.title, Vector2(19, 5));
   }
 }
 

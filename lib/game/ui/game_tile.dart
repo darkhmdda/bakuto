@@ -549,22 +549,33 @@ abstract final class TileArtPainter {
       Px.rect(c, x, y + 30, 64, 2, Palette.woodDark);
     });
     final k = t % 3.4;
-    _die(c, x + 18, y + 34, 3);
-    _die(c, x + 34, y + 36, 5);
     // Cubilete: abajo agitándose, luego sube y vuelve.
     double lift = 0;
     var shake = 0;
     if (k < 1.2) {
-      shake = (math.sin(k * 40) * 2).round();
+      shake = (math.sin(k * 24) * 1.5).round();
     } else if (k < 1.5) {
-      lift = (k - 1.2) / 0.3 * 22;
+      lift = (k - 1.2) / 0.3 * 24;
     } else if (k < 2.8) {
-      lift = 22;
+      lift = 24;
     } else if (k < 3.1) {
-      lift = (3.1 - k) / 0.3 * 22;
+      lift = (3.1 - k) / 0.3 * 24;
     }
-    final cx = x + 33 + shake; // centro
-    final cy = y + 50 - lift.round(); // boca
+    // Abajo, la boca queda por debajo de los dados y los tapa del todo.
+    final cx = (x + 32 + shake).roundToDouble(); // centro
+    final cy = (y + 54 - lift).roundToDouble(); // boca
+    // Dos dados en perspectiva, como los del icono, centrados bajo el
+    // cubilete. Solo se ve lo que queda por debajo de la boca: así nunca
+    // asoman por los lados del cuenco.
+    if (lift > 0) {
+      c.save();
+      c.clipRect(Rect.fromLTRB(x, cy, x + 64, y + 56));
+      _still(c, 'dados', x + 17, y + 34, (c, x, y) {
+        _sprite(c, x, y, _dieOne);
+        _sprite(c, x + 13, y + 4, _dieFive);
+      });
+      c.restore();
+    }
     // Cuenco boca abajo: más ancho abajo, con un aro dorado y brillo.
     _still(c, 'cubilete', cx, cy, _cup);
   }
@@ -588,15 +599,73 @@ abstract final class TileArtPainter {
     Px.rect(c, cx - 16, cy, 32, 1, Palette.woodLight);
   }
 
-  /// Dado de 11×11 visto de frente.
-  static void _die(Canvas c, double x, double y, int n) {
-    Px.box(c, x, y, 11, 11, fill: Palette.paper, highlight: Palette.goldLight);
-    const p = {
-      3: [(2, 2), (5, 5), (8, 8)],
-      5: [(2, 2), (8, 2), (5, 5), (2, 8), (8, 8)],
-    };
-    for (final (px, py) in p[n]!) {
-      Px.rect(c, x + px - 1, y + py - 1, 2, 2, Palette.ink);
+  /// Dados pixel en perspectiva (17×16), un carácter por píxel:
+  /// k tinta, p papel, l/g caras en sombra, y bisel, r/o/d el uno rojo.
+  static const _dieOne = [
+    '.......kkk.......',
+    '.....kkyyykk.....',
+    '...kkyypppyykk...',
+    '.kkyypporrppyykk.',
+    'kyyppprrrrrpppyyk',
+    'kpppppprrdppppllk',
+    'kllpppppppppllggk',
+    'kllllpppppllggggk',
+    'kllklllpplggggggk',
+    'kllllllllgkgggggk',
+    'kllllllllgggkgggk',
+    'kllllllllgggggkgk',
+    '.kklllkllgggggkk.',
+    '...kkllllgggkk...',
+    '.....kkllgkk.....',
+    '.......kkk.......',
+  ];
+
+  static const _dieFive = [
+    '.......kkk.......',
+    '.....kkyyykk.....',
+    '...kkyykkkyykk...',
+    '.kkyypppppppyykk.',
+    'kyypkkpkkkpkkpyyk',
+    'kpppppppppppppllk',
+    'kllppppkkkppllkgk',
+    'kllllpppppllggggk',
+    'kllklllpplkgggkgk',
+    'klllllkllgggggggk',
+    'kllllllllgkgggkgk',
+    'kllklllllgggggggk',
+    '.kklllkllgkgggkk.',
+    '...kkllllgggkk...',
+    '.....kkllgkk.....',
+    '.......kkk.......',
+  ];
+
+  static final _spriteColors = {
+    'k': Palette.ink,
+    'p': Palette.paper,
+    'l': Palette.greyLight,
+    'g': Palette.grey,
+    'y': Palette.goldLight,
+    'r': Palette.lantern,
+    'o': Palette.lanternGlow,
+    'd': Palette.lanternDark,
+  };
+
+  static void _sprite(Canvas c, double x, double y, List<String> rows) {
+    for (var r = 0; r < rows.length; r++) {
+      final row = rows[r];
+      var i = 0;
+      while (i < row.length) {
+        final ch = row[i];
+        var j = i + 1;
+        while (j < row.length && row[j] == ch) {
+          j++;
+        }
+        final color = _spriteColors[ch];
+        if (color != null) {
+          Px.rect(c, x + i, y + r, (j - i).toDouble(), 1, color);
+        }
+        i = j;
+      }
     }
   }
 }

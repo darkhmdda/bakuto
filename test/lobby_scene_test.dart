@@ -47,7 +47,7 @@ void main() {
       expect(game.router.currentRoute.name, door.route);
       expect(sounds.played.last, Sfx.puerta);
       game.handleBack();
-      await wait(8); // las persianas se abren y vuelve al vestíbulo
+      await wait(8); // termina el fundido y vuelve al vestíbulo
       expect(game.router.currentRoute.name, 'lobby');
     }
     await wait(10);
