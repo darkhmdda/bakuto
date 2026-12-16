@@ -81,7 +81,7 @@ class RouletteScene extends Component with HasGameReference<BakutoGame> {
         position: Vector2(x0 + 4, top + 6),
         color: Palette.wood,
         onPressed: () {
-          if (!overlay.visible) game.router.pop();
+          if (!overlay.visible) game.goBack();
         },
       ),
     );
@@ -174,13 +174,14 @@ class RouletteScene extends Component with HasGameReference<BakutoGame> {
     last = s;
     counter.hidden = s.returned;
     overlay.start(s);
-    game.sounds.play(Sfx.diceThrow, volume: 0.6);
+    game.sounds.play(Sfx.ruletaGiro, volume: 0.8);
   }
 
   /// La rueda terminó: se ve el resultado y el saldo real.
   void reveal() {
     counter.hidden = 0;
-    if ((last?.returned ?? 0) > 0) game.sounds.play(Sfx.chipsStack);
+    final l = last;
+    if (l != null) game.celebrate(l.returned, l.wagered);
   }
 
   @override
@@ -760,6 +761,9 @@ class WheelOverlay extends PositionComponent
     // Tocar acelera: primero hasta el resultado, luego cierra.
     if (_t < ballTime) {
       _t = ballTime;
+      // Saltar el giro corta el rodar de la bola: solo se oye caer.
+      s.game.sounds.stop(Sfx.ruletaGiro);
+      s.game.sounds.play(Sfx.diceThrow, volume: 0.5);
     } else {
       visible = false;
     }

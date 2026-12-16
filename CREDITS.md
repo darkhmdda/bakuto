@@ -22,6 +22,10 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 La música de fondo (`assets/audio/musica/garito.ogg`) es una composición propia del
 proyecto, sintetizada con `tool/musica.py`; no usa muestras ni melodías de terceros.
 
+Los efectos de `assets/audio/efectos/` (ruleta, rodillos, premios, keno, rasca,
+cubilete, reparto, aviso de turno y puertas del vestíbulo) también son propios,
+sintetizados con `tool/efectos.py`.
+
 ## Código
 
 | Recurso | Licencia |

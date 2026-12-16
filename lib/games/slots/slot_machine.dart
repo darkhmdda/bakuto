@@ -30,6 +30,7 @@ class SlotPay {
 /// rodillos (la fila central) y cuánto se gana.
 abstract interface class SlotSpin {
   List<int> get stops;
+  int get bet;
   int get win;
 }
 
@@ -48,6 +49,7 @@ class SpinResult implements SlotSpin {
 
   /// Símbolos de la línea central.
   final List<SlotSymbol> line;
+  @override
   final int bet;
 
   /// Premio de la tabla que se cumplió, o `null` si no hay premio.

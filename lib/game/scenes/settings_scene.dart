@@ -80,7 +80,7 @@ class SettingsScene extends Component with HasGameReference<BakutoGame> {
         label: 'VOLVER',
         size: Vector2(bw, 22),
         position: Vector2(x, top + 300),
-        onPressed: game.router.pop,
+        onPressed: game.goBack,
       ),
       TextComponent(
         text: 'VERSIÓN ${kAppVersion.toUpperCase()}',

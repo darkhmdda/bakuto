@@ -231,7 +231,7 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
 
   void leave() {
     session?.leave();
-    game.router.pop();
+    game.goBack();
   }
 
   /// Te sientas en una mesa.
@@ -427,6 +427,8 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
     _updateEquity();
     final myTurn =
         _phase == _Phase.jugando && s.myTurn && !_boardPending && !s.handOver;
+    if (myTurn && !_wasMyTurn) game.sounds.play(Sfx.turno, volume: 0.6);
+    _wasMyTurn = myTurn;
     _layoutControls(myTurn: myTurn, over: _phase == _Phase.fin);
   }
 
@@ -449,7 +451,10 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
                 : 'GANA $names');
       message2 = 'CON ${kHandNames[rank]}';
     }
-    if (mine > 0) game.sounds.play(Sfx.chipsStack);
+    if (mine > 0) {
+      game.sounds.play(Sfx.chipsStack);
+      game.sounds.play(Sfx.premio, volume: 0.7);
+    }
     if (s.myStack == 0) {
       message2 = 'TE HAS QUEDADO SIN FICHAS';
     }
@@ -465,6 +470,9 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
 
   bool winner(String id) =>
       _phase == _Phase.fin && (session?.table.outcome?.payouts[id] ?? 0) > 0;
+
+  /// Para avisar una sola vez cuando pasa a ser tu turno.
+  bool _wasMyTurn = false;
 
   void _layoutControls({required bool myTurn, required bool over}) {
     final s = session;

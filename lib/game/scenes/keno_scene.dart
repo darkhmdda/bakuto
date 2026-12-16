@@ -71,7 +71,7 @@ class KenoScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(52, 16),
         position: Vector2(x0 + 4, top + 6),
         color: Palette.wood,
-        onPressed: () => game.router.pop(),
+        onPressed: () => game.goBack(),
       ),
     );
     counter = ChipCounter(position: Vector2(x0 + 140, top + 6));
@@ -175,16 +175,16 @@ class KenoScene extends Component with HasGameReference<BakutoGame> {
         final ball = r.drawn[shownBalls];
         shownBalls++;
         if (keno.picks.contains(ball)) {
-          game.sounds.play(Sfx.chipsHandle, volume: 0.7);
+          game.sounds.play(Sfx.acierto, volume: 0.7);
         } else {
-          game.sounds.play(Sfx.cardPlace, volume: 0.35);
+          game.sounds.play(Sfx.bola, volume: 0.5);
         }
       }
       if (_phaseTime >= (Keno.draws + 3) * ballTime) {
         phase = KenoPhase.fin;
         if (counter.hidden > 0) {
+          game.celebrate(counter.hidden, r.bet);
           counter.hidden = 0;
-          game.sounds.play(Sfx.chipsStack);
         }
       }
     }

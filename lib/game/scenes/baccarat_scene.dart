@@ -67,7 +67,7 @@ class BaccaratScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(52, 16),
         position: Vector2(x0 + 4, top + 6),
         color: Palette.wood,
-        onPressed: () => game.router.pop(),
+        onPressed: () => game.goBack(),
       ),
     );
     counter = ChipCounter(position: Vector2(x0 + 140, top + 6));
@@ -148,7 +148,7 @@ class BaccaratScene extends Component with HasGameReference<BakutoGame> {
       final due = math.min(n, (_phaseTime / cardTime).floor());
       if (due > shownCards) {
         shownCards = due;
-        game.sounds.play(Sfx.cardPlace);
+        game.sounds.play(Sfx.repartir, volume: 0.8);
       }
       if (_phaseTime >= (n + 0.6) * cardTime) {
         phase = BaccaratPhase.fin;
@@ -166,7 +166,7 @@ class BaccaratScene extends Component with HasGameReference<BakutoGame> {
   void _finish(BaccaratRound r) {
     if (counter.hidden > 0) {
       counter.hidden = 0;
-      if (r.net > 0) game.sounds.play(Sfx.chipsStack);
+      game.celebrate(r.payout, r.staked);
     }
   }
 }

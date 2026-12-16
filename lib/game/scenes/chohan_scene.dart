@@ -99,7 +99,7 @@ class ChohanScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(52, 16),
         position: Vector2(x0 + 4, top + 6),
         color: Palette.wood,
-        onPressed: () => game.router.pop(),
+        onPressed: () => game.goBack(),
       ),
     );
     counter = ChipCounter(position: Vector2(x0 + 140, top + 6));
@@ -175,13 +175,13 @@ class ChohanScene extends Component with HasGameReference<BakutoGame> {
       phase = ChohanPhase.apostando;
       _phaseTime = 0;
       message = 'ELIGE: ¿CHO O HAN?';
-      game.sounds.play(Sfx.diceThrow);
+      game.sounds.play(Sfx.cubilete);
     } else if (phase == ChohanPhase.destapando && _phaseTime >= liftTime) {
       phase = ChohanPhase.libre;
       _phaseTime = 0;
       if (counter.hidden > 0) {
+        game.celebrate(counter.hidden, lastRound?.bet ?? counter.hidden);
         counter.hidden = 0;
-        game.sounds.play(Sfx.chipsStack);
       }
     }
 

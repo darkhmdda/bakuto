@@ -82,7 +82,7 @@ class BlackjackScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(52, 16),
         position: Vector2(_x0 + 4, _top + 6),
         color: Palette.wood,
-        onPressed: () => game.router.pop(),
+        onPressed: () => game.goBack(),
       ),
     );
     add(ChipCounter(position: Vector2(_x0 + 62, _top + 6)));
@@ -257,7 +257,7 @@ class BlackjackScene extends Component with HasGameReference<BakutoGame> {
     };
     _resultText = text;
     _resultColor = color;
-    if (r.net > 0) game.sounds.play(Sfx.chipsStack);
+    if (r.net > 0) game.celebrate(r.net * 2, r.net);
     _stage = _Stage.betting;
     _bet = _clampBet(_lastBet);
     _show(_betButtons);

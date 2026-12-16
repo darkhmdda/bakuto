@@ -102,7 +102,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
         position: Vector2(_x0 + 4, _top + 6),
         color: Palette.wood,
         onPressed: () {
-          if (_shown) game.router.pop();
+          if (_shown) game.goBack();
         },
       ),
     );
@@ -165,6 +165,8 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
         : machine.spin(_bet.value);
     if (result == null) return;
     game.sounds.play(Sfx.chipsHandle);
+    game.sounds.loop(Sfx.rodillos, volume: 0.5);
+    _humming = true;
     _result = result;
     _shown = false;
     _hurryAt = null;
@@ -181,6 +183,11 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     _flash += dt;
     _sinceReveal += dt;
     if (!_shown) {
+      // Al volver a la mesa con los rodillos girando, vuelve el zumbido.
+      if (!_humming) {
+        game.sounds.loop(Sfx.rodillos, volume: 0.5);
+        _humming = true;
+      }
       _spinTime += dt;
       for (var i = 0; i < _reels.length; i++) {
         _updateReel(i, dt);
@@ -232,7 +239,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
           r
             ..pos = r.target % r.length
             ..mode = _ReelMode.stopped;
-          game.sounds.play(Sfx.cardShove, volume: 0.7);
+          game.sounds.play(Sfx.rodilloPara, volume: 0.8);
         }
     }
   }
@@ -242,7 +249,19 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     _sinceReveal = 0;
     _counter.hidden = 0;
     _flash = 0;
-    if ((_result?.win ?? 0) > 0) game.sounds.play(Sfx.chipsStack);
+    game.sounds.stop(Sfx.rodillos);
+    _humming = false;
+    final r = _result;
+    if (r != null) game.celebrate(r.win, r.bet);
+  }
+
+  /// El bucle de los rodillos está sonando.
+  bool _humming = false;
+
+  @override
+  void onRemove() {
+    _humming = false;
+    super.onRemove();
   }
 
   /// Símbolo de la fila [row] (0 arriba) del rodillo [i] y su desplazamiento.

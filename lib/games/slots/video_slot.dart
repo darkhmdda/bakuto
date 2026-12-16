@@ -27,6 +27,7 @@ class VideoSpinResult implements SlotSpin {
   final int lineBet;
   final List<LineWin> wins;
 
+  @override
   int get bet => lineBet * VideoSlotMachine.lines.length;
 
   @override

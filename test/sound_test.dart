@@ -8,7 +8,7 @@ void main() {
     for (final sfx in Sfx.values) {
       for (final f in sfx.files) {
         expect(
-          File('assets/audio/kenney_casino/$f').existsSync(),
+          File('assets/audio/$f').existsSync(),
           isTrue,
           reason: '${sfx.name}: falta $f',
         );

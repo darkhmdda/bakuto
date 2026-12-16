@@ -64,7 +64,7 @@ class ScratchScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(52, 16),
         position: Vector2(x0 + 4, top + 6),
         color: Palette.wood,
-        onPressed: () => game.router.pop(),
+        onPressed: () => game.goBack(),
       ),
     );
     counter = ChipCounter(position: Vector2(x0 + 140, top + 6));
@@ -124,7 +124,7 @@ class ScratchScene extends Component with HasGameReference<BakutoGame> {
     if (touched) {
       if (_t - _lastSound > 0.15) {
         _lastSound = _t;
-        game.sounds.play(Sfx.cardSlide, volume: 0.35);
+        game.sounds.play(Sfx.rascar, volume: 0.5);
       }
       _checkCells();
     }
@@ -189,8 +189,8 @@ class ScratchScene extends Component with HasGameReference<BakutoGame> {
   void _checkDone() {
     // Al descubrir la última casilla se enseña el premio en el contador.
     if (finished && counter.hidden > 0) {
+      game.celebrate(counter.hidden, ticket!.price);
       counter.hidden = 0;
-      game.sounds.play(Sfx.chipsStack);
     }
   }
 

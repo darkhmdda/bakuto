@@ -73,9 +73,28 @@ class BakutoGame extends FlameGame {
   /// Botón "atrás" de Android. Devuelve `true` si lo gestionó el juego.
   bool handleBack() {
     if (router.canPop()) {
-      router.pop();
+      goBack();
       return true;
     }
     return false;
+  }
+
+  /// Vuelve a la pantalla anterior cortando los sonidos de la mesa que se
+  /// deja (un cubilete o una ruleta no deben seguir sonando en el vestíbulo).
+  /// Sonido de cobrar: fichas y, si se gana algo, una melodía corta (la
+  /// grande cuando lo cobrado llega a 10 veces lo apostado).
+  void celebrate(int payout, int stake) {
+    if (payout <= 0) return;
+    sounds.play(Sfx.chipsStack);
+    if (payout <= stake) return; // recuperar la apuesta no es un premio
+    sounds.play(
+      payout >= 10 * stake ? Sfx.premioGordo : Sfx.premio,
+      volume: 0.7,
+    );
+  }
+
+  void goBack() {
+    sounds.stopAll();
+    router.pop();
   }
 }

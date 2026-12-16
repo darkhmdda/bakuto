@@ -23,6 +23,7 @@ class CreditsScene extends Component with HasGameReference<BakutoGame> {
       '',
       'SONIDO',
       'CASINO AUDIO - KENNEY (CC0)',
+      'EFECTOS PROPIOS DE BAKUTO',
       '',
       'MÚSICA',
       'COMPOSICIÓN PROPIA',
@@ -51,7 +52,7 @@ class CreditsScene extends Component with HasGameReference<BakutoGame> {
         label: 'VOLVER',
         size: Vector2(bw, 22),
         position: Vector2((w - bw) / 2, panel.position.y + panel.size.y + 12),
-        onPressed: game.router.pop,
+        onPressed: game.goBack,
       ),
     );
   }

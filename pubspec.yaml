@@ -24,6 +24,7 @@ dev_dependencies:
 
 flutter:
   assets:
+    - assets/audio/efectos/
     - assets/audio/kenney_casino/
     - assets/audio/musica/
     - assets/images/

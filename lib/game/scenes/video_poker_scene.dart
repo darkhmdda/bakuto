@@ -90,7 +90,7 @@ class VideoPokerScene extends Component with HasGameReference<BakutoGame> {
         size: Vector2(52, 16),
         position: Vector2(x0 + 4, top + 6),
         color: Palette.wood,
-        onPressed: () => game.router.pop(),
+        onPressed: () => game.goBack(),
       ),
     );
     counter = ChipCounter(position: Vector2(x0 + 60, top + 6));
@@ -229,8 +229,8 @@ class VideoPokerScene extends Component with HasGameReference<BakutoGame> {
     _t += dt;
     if (wasRevealing && !revealing) {
       if (session.phase == PokerPhase.resultado && counter.hidden > 0) {
+        game.celebrate(counter.hidden, session.bet);
         counter.hidden = 0;
-        game.sounds.play(Sfx.chipsStack);
       }
     }
     final phase = session.phase;
