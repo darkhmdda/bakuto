@@ -111,16 +111,19 @@ def ficha():
     return im
 
 
-# --- C. Cartel de neón 博 -----------------------------------------------------
+# --- C. Cartel de neón 博, cuadrado ------------------------------------------
+# 22×22 píxeles: a 2 dp por píxel su diagonal (62 dp) cabe en la zona segura de
+# 66 dp, así ningún recorte del lanzador (círculo o redondeado) toca el marco.
 def neon():
     im = new()
-    rect(im, 1, 3, 30, 26, 'pink')
-    rect(im, 2, 4, 28, 24, 'night')
-    rect(im, 3, 5, 26, 22, 'nightBlue')
+    rect(im, 5, 5, 22, 22, 'pink')
+    rect(im, 6, 6, 20, 20, 'night')
+    rect(im, 7, 7, 18, 18, 'nightBlue')
     k = kanji('博', 16)
-    stamp(im, k, 16 - k.width // 2 + 1, 15 - k.height // 2 + 1, 'lanternDark')
-    stamp(im, k, 16 - k.width // 2, 15 - k.height // 2, 'pink')
-    rect(im, 9, 25, 14, 1, 'cyan')
+    x = 16 - (k.width + 1) // 2
+    stamp(im, k, x + 1, 8, 'lanternDark')
+    stamp(im, k, x, 7, 'pink')
+    rect(im, 10, 24, 12, 1, 'cyan')
     return im
 
 
