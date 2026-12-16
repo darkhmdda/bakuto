@@ -386,8 +386,9 @@ class _BetArea extends PositionComponent with TapCallbacks {
     );
   }
 
+  // Al tocar (no al levantar el dedo): la ficha aparece al momento.
   @override
-  void onTapUp(TapUpEvent event) {
+  void onTapDown(TapDownEvent event) {
     final p = event.localPosition + position;
     final id = s.betAt(Offset(p.x, p.y));
     if (id != null) s.bet(id);
@@ -404,7 +405,7 @@ class _ChipButton extends PositionComponent with TapCallbacks {
   final _text = PixelFont.body(color: Palette.ink);
 
   @override
-  void onTapUp(TapUpEvent event) {
+  void onTapDown(TapDownEvent event) {
     s.chip = value;
     s.game.sounds.play(Sfx.chipsCollide, volume: 0.6);
   }
