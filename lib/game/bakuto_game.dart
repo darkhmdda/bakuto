@@ -7,7 +7,9 @@ import '../core/settings.dart';
 import '../core/sound.dart';
 import '../core/wallet.dart';
 import 'scenes/about_scene.dart';
+import 'scenes/baccarat_scene.dart';
 import 'scenes/blackjack_scene.dart';
+import 'scenes/chohan_scene.dart';
 import 'scenes/credits_scene.dart';
 import 'scenes/disclaimer_scene.dart';
 import 'scenes/holdem_scene.dart';
@@ -52,6 +54,8 @@ class BakutoGame extends FlameGame {
         'videopoker': Route(VideoPokerScene.new),
         'scratch': Route(ScratchScene.new),
         'holdem': Route(HoldemScene.new, maintainState: false),
+        'chohan': Route(ChohanScene.new),
+        'baccarat': Route(BaccaratScene.new),
         'settings': Route(SettingsScene.new, maintainState: false),
         'credits': Route(CreditsScene.new, maintainState: false),
         'about': Route(AboutScene.new, maintainState: false),

@@ -21,7 +21,8 @@ const List<GameDoor> kGameDoors = [
   (label: 'VÍDEO PÓKER', route: 'videopoker'),
   (label: 'RASCA Y GANA', route: 'scratch'),
   (label: "TEXAS HOLD'EM", route: 'holdem'),
-  (label: 'CHO-HAN', route: null),
+  (label: 'BACCARAT', route: 'baccarat'),
+  (label: 'CHO-HAN', route: 'chohan'),
 ];
 
 /// Vestíbulo del garito: cartel de neón, saldo y puertas a los juegos.

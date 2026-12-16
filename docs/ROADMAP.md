@@ -106,8 +106,8 @@ memoria entre tiradas. Los tests comprueban que lo que se ve es el resultado sor
 
 Se elige según las ganas; no hace falta hacerlas todas.
 
-- [ ] Chō‑han (丁半): par o impar con dos dados, el juego clásico de los bakuto
-- [ ] Baccarat
+- [x] Chō‑han (丁半): par o impar con dos dados, el juego clásico de los bakuto
+- [x] Baccarat
 - [ ] Craps (referencia de reglas: `Guarrdon/craps`, MIT)
 - [ ] Keno (referencia: `open-keno`, Apache‑2.0)
 
