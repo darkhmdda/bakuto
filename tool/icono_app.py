@@ -1,73 +1,80 @@
-"""Icono de la app Android a partir del logo pixel (docs/readme/logo.png, 32×32 a ×8).
+"""Icono de la app Android a partir del logo de los dados (tool/logo.py, 64×64).
 
 Genera en android/app/src/main/res:
-  - mipmap-anydpi-v26/ic_launcher.xml: icono adaptativo (Android 8+), con fondo de
-    color, primer plano y capa monocroma para los iconos temáticos (Android 13+).
-  - mipmap-*/ic_launcher_foreground.png y ic_launcher_monochrome.png: el farolillo
-    escalado a un múltiplo entero (2 dp por píxel del logo: cabe en la zona segura).
+  - mipmap-anydpi-v26/ic_launcher.xml: icono adaptativo (Android 8+) con fondo
+    transparente, primer plano y capa monocroma para los iconos temáticos
+    (Android 13+).
+  - mipmap-*/ic_launcher_foreground.png y ic_launcher_monochrome.png: el logo a
+    1 dp por píxel (×2, ×3 y ×4 exactos en xhdpi, xxhdpi y xxxhdpi), centrado
+    en los 108 dp del icono adaptativo y dentro del círculo visible de 72 dp.
   - mipmap-*/ic_launcher.png: icono clásico para Android 7 o anterior.
-  - values/ic_launcher_background.xml: color de fondo (Palette.night).
 
 Uso: python3 -I tool/icono_app.py
 """
+import sys
 from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import logo as lg  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / 'android/app/src/main/res'
-NIGHT = (0x0B, 0x0A, 0x14, 255)
-# Costillas y tinta (dado y sus puntos): huecos en la capa monocroma para que se
-# vean el dibujo del farolillo y el dado, y no una mancha.
-HOLES = {(0x7A, 0x14, 0x24), (0x14, 0x10, 0x1C)}
-
 DENSITIES = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
+INK = lg.C['ink']
 
-logo = Image.open(ROOT / 'docs/readme/logo.png').convert('RGBA')
-logo = logo.resize((32, 32), Image.NEAREST)  # el PNG es el logo a ×8
+logo = lg.logo()
+N = logo.width
+
+# Capa monocroma: el dibujo en blanco; contornos y puntos (tinta) son huecos
+# para que se lean los dados y no una mancha.
+mono = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+for y in range(N):
+    for x in range(N):
+        r, g, b, a = logo.getpixel((x, y))
+        if a and (r, g, b) != INK:
+            mono.putpixel((x, y), (255, 255, 255, 255))
 
 
-def placed(img, size, scale, bg=None):
-    """[img] escalado ×[scale] sin suavizado y centrado en un lienzo de [size]."""
-    big = img.resize((32 * scale, 32 * scale), Image.NEAREST)
-    canvas = Image.new('RGBA', (size, size), bg or (0, 0, 0, 0))
-    off = (size - 32 * scale) // 2
+def placed(img, size, px):
+    """[img] a [px] píxeles de lado, sin suavizado, centrado en [size]."""
+    big = img.resize((px, px), Image.NEAREST)
+    canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    off = (size - px) // 2
     canvas.alpha_composite(big, (off, off))
     return canvas
 
 
-mono = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-for y in range(32):
-    for x in range(32):
-        r, g, b, a = logo.getpixel((x, y))
-        if a and (r, g, b) not in HOLES:
-            mono.putpixel((x, y), (255, 255, 255, 255))
-
 for name, d in DENSITIES.items():
     folder = RES / f'mipmap-{name}'
     folder.mkdir(parents=True, exist_ok=True)
-    fg_size = round(108 * d)
-    scale = round(2 * d)  # 2 dp por píxel del logo: ×2, ×3, ×4, ×6 y ×8 (enteros)
-    placed(logo, fg_size, scale).save(folder / 'ic_launcher_foreground.png')
-    placed(mono, fg_size, scale).save(folder / 'ic_launcher_monochrome.png')
-
+    fg = round(108 * d)
+    placed(logo, fg, round(N * d)).save(folder / 'ic_launcher_foreground.png')
+    placed(mono, fg, round(N * d)).save(folder / 'ic_launcher_monochrome.png')
     legacy = round(48 * d)
-    lscale = max(1, int(legacy * 0.9) // 32)
-    placed(logo, legacy, lscale, NIGHT).save(folder / 'ic_launcher.png')
+    # El clásico, lo más grande posible a escala entera (o reducido en mdpi).
+    k = int(legacy * 0.95) // N
+    placed(logo, legacy, N * k if k else int(legacy * 0.95)).save(
+        folder / 'ic_launcher.png'
+    )
+    for old in folder.glob('ic_logo_*.png'):
+        old.unlink()
 
-(RES / 'mipmap-anydpi-v26').mkdir(exist_ok=True)
 (RES / 'mipmap-anydpi-v26/ic_launcher.xml').write_text(
     '<?xml version="1.0" encoding="utf-8"?>\n'
     '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
-    '    <background android:drawable="@color/ic_launcher_background" />\n'
+    '    <background android:drawable="@android:color/transparent" />\n'
     '    <foreground android:drawable="@mipmap/ic_launcher_foreground" />\n'
     '    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />\n'
     '</adaptive-icon>\n'
 )
-(RES / 'values/ic_launcher_background.xml').write_text(
-    '<?xml version="1.0" encoding="utf-8"?>\n'
-    '<resources>\n'
-    '    <color name="ic_launcher_background">#0B0A14</color>\n'
-    '</resources>\n'
-)
+for old in (RES / 'mipmap-anydpi-v26').glob('ic_logo_*.xml'):
+    old.unlink()
+bg = RES / 'values/ic_launcher_background.xml'
+if bg.exists():
+    bg.unlink()
+
+# El logo dentro del juego (Acerca de).
+logo.save(ROOT / 'assets/images/logo.png')
 print('Icono generado en', RES)
