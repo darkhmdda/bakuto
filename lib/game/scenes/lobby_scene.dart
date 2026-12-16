@@ -94,7 +94,8 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
   }
 }
 
-/// Cartel de neón "博徒" con parpadeo ocasional.
+/// Cartel de neón "博徒": luz fija y, de vez en cuando (cada 6-14 s), un
+/// titubeo corto de uno o dos parpadeos, como un tubo viejo.
 class NeonSign extends PositionComponent {
   NeonSign({super.position})
     : super(size: Vector2(132, 76), anchor: Anchor.center);
@@ -102,15 +103,35 @@ class NeonSign extends PositionComponent {
   final _kanji = PixelFont.title(color: Palette.neonPink, size: 32);
   final _kanjiDim = PixelFont.title(color: Palette.lanternDark, size: 32);
   final _sub = PixelFont.body(color: Palette.neonCyan);
+  final _random = math.Random();
   double _t = 0;
 
+  /// Cuándo empieza el próximo titubeo y sus cortes (inicio, duración).
+  double _next = 4;
+  List<(double, double)> _cuts = const [(0.0, 0.06)];
+
   @override
-  void update(double dt) => _t += dt;
+  void update(double dt) {
+    _t += dt;
+    if (_t >= _next + 0.6) {
+      _next = _t + 6 + _random.nextDouble() * 8;
+      final twice = _random.nextBool();
+      _cuts = [
+        (0.0, 0.06),
+        if (twice) (0.16 + _random.nextDouble() * 0.1, 0.05),
+      ];
+    }
+  }
+
+  bool get _off {
+    final x = _t - _next;
+    if (x < 0) return false;
+    return _cuts.any((c) => x >= c.$1 && x < c.$1 + c.$2);
+  }
 
   @override
   void render(Canvas canvas) {
-    // Parpadeo: casi siempre encendido, con cortes breves e irregulares.
-    final flicker = math.sin(_t * 13) > 0.97 || (_t % 4.3) < 0.08;
+    final flicker = _off;
     final border = flicker ? Palette.dusk : Palette.neonPink;
 
     Px.rect(canvas, 0, 0, size.x, size.y, Palette.ink);

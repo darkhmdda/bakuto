@@ -3,7 +3,9 @@
 Un bucle tranquilo de garito nocturno en la escala japonesa miyako-bushi
 (re, mi♭, sol, la, si♭): koto pulsado (Karplus-Strong), bajo de triángulo,
 un colchón suave y percusión ligera (taiko grave y "hyōshigi" de madera).
-El final empalma con el principio: suena en bucle sin cortes.
+Termina con un acorde final que se apaga poco a poco, un respiro de
+silencio y vuelve a empezar con una entrada suave: así el bucle no se
+siente como un corte.
 
 Uso: python3 -I tool/musica.py  ->  assets/audio/musica/garito.ogg
 Necesita numpy y ffmpeg (con libvorbis).
@@ -39,7 +41,12 @@ def freq(midi):
     return 440.0 * 2 ** ((midi - 69) / 12)
 
 
-mix = np.zeros(LENGTH + SR * 4)  # margen para colas que luego se envuelven
+FADE_START = 1.0  # s tras el último compás en que empieza a apagarse
+FADE = 4.0        # s que tarda en apagarse
+BREATH = 1.0      # s de silencio antes de volver a empezar
+FADE_IN = 0.6     # s de entrada suave al principio
+TOTAL = LENGTH + int(SR * (FADE_START + FADE + BREATH))
+mix = np.zeros(TOTAL + SR * 4)  # margen para colas
 
 
 def put(signal, start_beat, gain):
@@ -142,15 +149,27 @@ for bar in range(BARS):
     if bar % 2 == 1:
         put(wood(), bar * 4 + 3.5, 0.12)
 
-# Bucle sin costuras: las colas que pasan del final suenan al principio.
-loop = mix[:LENGTH].copy()
-tail = mix[LENGTH:]
-loop[:len(tail)] += tail
-# Un poco de "sala": eco corto y suave.
+# --- Final: la tónica que se queda sonando -----------------------------------
+end = BARS * 4
+put(koto(freq(note(0, 4)), 5.0), end, 0.22)
+put(koto(freq(note(0, 3)), 5.0), end + 0.02, 0.10)
+put(koto(freq(note(4, 3)), 4.0), end + 0.5, 0.08)
+put(triangle(freq(note(0, 2)), 4.0, decay=0.9), end, 0.15)
+put(pad([freq(note(k, 3)) for k in (0, 2, 4)], 5.5), end, 0.07)
+put(taiko(0.8), end, 0.20)
+
+song = mix[:TOTAL].copy()
+# Un poco de "sala": eco corto y suave (sin dar la vuelta al final).
 delay = int(0.18 * SR)
-echo = np.roll(loop, delay) * 0.18
-loop = loop + echo
-loop /= np.max(np.abs(loop)) * 1.12
+song[delay:] += song[:-delay].copy() * 0.18
+# Se apaga despacio (curva suave) y deja un respiro de silencio.
+t = np.arange(TOTAL) / SR - (LENGTH / SR + FADE_START)
+song *= np.clip(np.cos(np.clip(t / FADE, 0, 1) * np.pi / 2), 0, 1) ** 2
+# Entrada suave para que el reinicio no golpee.
+n_in = int(FADE_IN * SR)
+song[:n_in] *= np.sin(np.linspace(0, np.pi / 2, n_in)) ** 2
+song /= np.max(np.abs(song)) * 1.12
+loop = song
 
 pcm = (loop * 32767).astype('<i2')
 OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -163,4 +182,4 @@ with tempfile.TemporaryDirectory() as tmp:
         w.writeframes(pcm.tobytes())
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(wav),
                     '-c:a', 'libvorbis', '-q:a', '3', str(OUT)], check=True)
-print(f'{OUT} ({LENGTH / SR:.1f} s, {OUT.stat().st_size // 1024} KB)')
+print(f'{OUT} ({TOTAL / SR:.1f} s, {OUT.stat().st_size // 1024} KB)')
