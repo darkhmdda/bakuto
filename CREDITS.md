@@ -27,7 +27,8 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 | Flame | MIT |
 | shared_preferences | BSD-3-Clause |
 | flame_audio (audioplayers) | MIT |
+| card_table_engine (reglas del blackjack), de abdiCobos | MIT |
 
 ## Arte
 
-El arte pixel actual (farolillos, cartel de neón, fichas, fondos) está dibujado por código en el propio proyecto.
+El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, fondos) está dibujado por código en el propio proyecto.

@@ -6,6 +6,7 @@ import '../core/pixel.dart';
 import '../core/settings.dart';
 import '../core/sound.dart';
 import '../core/wallet.dart';
+import 'scenes/blackjack_scene.dart';
 import 'scenes/credits_scene.dart';
 import 'scenes/disclaimer_scene.dart';
 import 'scenes/lobby_scene.dart';
@@ -38,6 +39,8 @@ class BakutoGame extends FlameGame {
       routes: {
         'disclaimer': Route(DisclaimerScene.new, maintainState: false),
         'lobby': Route(LobbyScene.new),
+        // Conserva la ronda en curso si sales al vestíbulo y vuelves.
+        'blackjack': Route(BlackjackScene.new),
         'settings': Route(SettingsScene.new, maintainState: false),
         'credits': Route(CreditsScene.new, maintainState: false),
       },

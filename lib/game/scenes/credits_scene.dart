@@ -33,6 +33,8 @@ class CreditsScene extends Component with HasGameReference<BakutoGame> {
           '',
           'MOTOR',
           'FLUTTER (BSD-3) Y FLAME (MIT)',
+          'CARD_TABLE_ENGINE - ABDICOBOS',
+          '  MIT',
           '',
           'ARTE PIXEL Y CÓDIGO: PROPIOS',
           'LISTA COMPLETA EN CREDITS.MD',

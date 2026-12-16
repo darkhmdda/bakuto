@@ -15,7 +15,7 @@ import '../ui/pixel_draw.dart';
 typedef GameDoor = ({String label, String? route});
 
 const List<GameDoor> kGameDoors = [
-  (label: 'BLACKJACK', route: null),
+  (label: 'BLACKJACK', route: 'blackjack'),
   (label: 'TRAGAPERRAS', route: null),
   (label: 'RULETA', route: null),
   (label: 'VÍDEO PÓKER', route: null),

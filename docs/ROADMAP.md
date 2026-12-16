@@ -47,12 +47,20 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 
 ## Fase 1: Blackjack
 
-- [ ] Integrar `card_table_engine` (confirmar antes su licencia y su versión)
-- [ ] Mesa: crupier, hasta 1 mano del jugador; pedir, plantarse, doblar, dividir y seguro
-- [ ] Animación de reparto y volteo de cartas (escalado en X, sin rotación)
-- [ ] Reglas visibles (3:2, el crupier se planta en 17)
-- [ ] Modo consejo opcional: muestra la jugada de estrategia básica
-- [ ] Tests y simulación de RTP
+- [x] Integrar `card_table_engine` 0.1.3 (MIT, en `CREDITS.md` y en la pantalla de créditos)
+- [x] Mesa: crupier, hasta 1 mano del jugador; pedir, plantarse, doblar, dividir y seguro
+- [x] Animación de reparto y volteo de cartas (escalado en X, sin rotación)
+- [x] Reglas visibles (3:2, el crupier se planta en 17)
+- [x] Modo consejo opcional: muestra la jugada de estrategia básica
+- [x] Tests y simulación de RTP (estrategia básica: ~99,6 % en 4 millones de manos)
+- [ ] Probarlo en el móvil real
+
+Reglas de la casa (`lib/games/blackjack/blackjack_session.dart`): 6 barajas, se baraja
+de nuevo cuando queda 1/4 del sabot, el crupier se planta en todos los 17 y mira si tiene
+blackjack, el blackjack paga 3:2 (redondeado hacia abajo), seguro 2:1, doblar solo con
+las 2 primeras cartas (también tras dividir), una sola división de cartas del mismo valor
+(K-K sí, K-Q no; los ases divididos pueden seguir pidiendo y un 21 tras dividir no es
+blackjack), sin rendición y sin regla "Charlie". Apuesta mínima: 10 fichas.
 
 ## Fase 2: Tragaperras
 
