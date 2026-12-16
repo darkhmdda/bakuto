@@ -37,7 +37,7 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 - [x] Ajustes básicos (sonido, vibración) y vibración al pulsar
 - [x] Gestor de sonido con los efectos CC0 de Kenney (Casino Audio)
 - [x] Componentes comunes: botón pixel, panel, contador de fichas
-- [ ] Selector de apuesta (se hace con el blackjack, que es el primero que lo usa)
+- [x] Selector de apuesta común (`BetSelector`; el blackjack usa fichas +10/+50/+100/+500)
 - [x] CI en GitHub Actions: `flutter analyze` + `flutter test`
 - [x] Release automática: APK firmado en GitHub Releases al subir una etiqueta
 - [x] `CREDITS.md` y pantalla de créditos y licencias
@@ -54,7 +54,6 @@ Objetivo: abrir la app y ver el garito vacío, con el saldo funcionando.
 - [x] Modo consejo opcional: muestra la jugada de estrategia básica
 - [x] Tests y simulación de RTP (estrategia básica: ~99,6 % en 4 millones de manos)
 - [x] Probarlo en el móvil real (v0.2.0)
-- [x] Icono de la app: el farolillo del logo (adaptativo y temático), con `tool/icono_app.py`
 
 Reglas de la casa (`lib/games/blackjack/blackjack_session.dart`): 6 barajas, se baraja
 de nuevo cuando queda 1/4 del sabot, el crupier se planta en todos los 17 y mira si tiene
@@ -65,11 +64,22 @@ blackjack), sin rendición y sin regla "Charlie". Apuesta mínima: 10 fichas.
 
 ## Fase 2: Tragaperras
 
-- [ ] Máquina de 3 rodillos y 1 línea (después, 5×3 con líneas)
-- [ ] Rodillos con desplazamiento vertical a píxel entero
-- [ ] Tabla de pagos y RTP objetivo **documentado** (≈95 %)
-- [ ] Sin trucos de *casi gana* forzados
-- [ ] Símbolos pixel con temática Bakuto (sake, farolillo, koi, daruma…)
+- [x] Máquina de 3 rodillos y 1 línea, y máquina de 5×3 con 5 líneas (se cambia en la propia pantalla)
+- [x] Rodillos con desplazamiento vertical a píxel entero (frenan justo en la posición sorteada)
+- [x] Tabla de pagos y RTP objetivo **documentado** (≈95 %)
+- [x] Sin trucos de *casi gana* forzados
+- [x] Símbolos pixel con temática Bakuto (sake, abanico, farolillo, koi, daruma y sello dorado 博)
+- [ ] Probarlo en el móvil real
+
+Cómo funcionan (`lib/games/slots/`): cada rodillo es una tira fija de 32 posiciones y en
+cada tirada se elige una posición al azar, uniforme y por separado en cada rodillo. Lo que
+se ve son esa posición y sus vecinas en la tira; no hay "casi premios" fabricados ni
+memoria entre tiradas. Los tests comprueban que lo que se ve es el resultado sorteado.
+
+- **Clásica** (3 rodillos, paga la línea central): RTP exacto 31.100 / 32.768 = **94,9 %**,
+  premio en una de cada 3 tiradas (contando "sake en el rodillo 1", que devuelve la apuesta).
+- **5 rodillos** (3 filas, 5 líneas, paga 3, 4 o 5 iguales desde la izquierda; las líneas
+  se suman): RTP **94,7 %**. La tirada cuesta 5 veces la apuesta por línea.
 
 ## Fase 3: Ruleta
 
@@ -110,7 +120,8 @@ Se elige según las ganas; no hace falta hacerlas todas.
 
 ## Fase 8: Pulido y lanzamiento en GitHub
 
-- [ ] Icono adaptativo pixel, pantalla de carga, música y transiciones
+- [x] Icono adaptativo pixel: el farolillo del logo, también temático (`tool/icono_app.py`)
+- [ ] Pantalla de carga, música y transiciones
 - [ ] Pruebas en varios tamaños de pantalla y en móviles modestos
 - [ ] Página del repo: capturas, GIF de juego e instrucciones de instalación
 - [ ] Notas de versión claras en cada release

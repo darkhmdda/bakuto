@@ -16,7 +16,7 @@ typedef GameDoor = ({String label, String? route});
 
 const List<GameDoor> kGameDoors = [
   (label: 'BLACKJACK', route: 'blackjack'),
-  (label: 'TRAGAPERRAS', route: null),
+  (label: 'TRAGAPERRAS', route: 'slots'),
   (label: 'RULETA', route: null),
   (label: 'VÍDEO PÓKER', route: null),
   (label: 'RASCA Y GANA', route: null),

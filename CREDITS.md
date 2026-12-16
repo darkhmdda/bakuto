@@ -31,4 +31,4 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 
 ## Arte
 
-El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, fondos) está dibujado por código en el propio proyecto.
+El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, icono, fondos) está dibujado por código en el propio proyecto.

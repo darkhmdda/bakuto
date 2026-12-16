@@ -12,13 +12,17 @@ class ChipCounter extends PositionComponent with HasGameReference<BakutoGame> {
 
   late final TextPaint _text = PixelFont.body(color: Palette.goldLight);
 
+  /// Fichas ya ganadas que aún no se enseñan (por ejemplo, mientras giran los
+  /// rodillos), para no adelantar el resultado.
+  int hidden = 0;
+
   @override
   void render(Canvas canvas) {
     Px.box(canvas, 0, 0, size.x, size.y, fill: Palette.woodDark);
     Px.coin(canvas, 4, 4);
     _text.render(
       canvas,
-      formatChips(game.wallet.balance),
+      formatChips(game.wallet.balance - hidden),
       Vector2(size.x - 5, 8),
       anchor: Anchor.centerRight,
     );
