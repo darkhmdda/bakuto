@@ -42,11 +42,7 @@ void main() {
 
     // Un deslizamiento rápido hacia arriba: la lista sigue un poco sola
     // después de soltar y luego se para.
-    await tester.fling(
-      find.byType(BakutoApp),
-      const Offset(0, -150),
-      1500,
-    );
+    await tester.fling(find.byType(BakutoApp), const Offset(0, -150), 1500);
     final released = list.scroll;
     expect(released, greaterThan(0));
     for (var i = 0; i < 4; i++) {

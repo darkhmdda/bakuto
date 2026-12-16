@@ -13,6 +13,7 @@ import 'scenes/chohan_scene.dart';
 import 'scenes/credits_scene.dart';
 import 'scenes/disclaimer_scene.dart';
 import 'scenes/holdem_scene.dart';
+import 'scenes/keno_scene.dart';
 import 'scenes/lobby_scene.dart';
 import 'scenes/scratch_scene.dart';
 import 'scenes/settings_scene.dart';
@@ -60,6 +61,7 @@ class BakutoGame extends FlameGame {
         'holdem': Route(HoldemScene.new, maintainState: false),
         'chohan': Route(ChohanScene.new),
         'baccarat': Route(BaccaratScene.new),
+        'keno': Route(KenoScene.new),
         'settings': Route(SettingsScene.new, maintainState: false),
         'credits': Route(CreditsScene.new, maintainState: false),
         'about': Route(AboutScene.new, maintainState: false),

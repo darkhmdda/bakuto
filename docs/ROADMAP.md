@@ -109,7 +109,7 @@ Se elige según las ganas; no hace falta hacerlas todas.
 - [x] Chō‑han (丁半): par o impar con dos dados, el juego clásico de los bakuto
 - [x] Baccarat
 - [ ] Craps (referencia de reglas: `Guarrdon/craps`, MIT)
-- [ ] Keno (referencia: `open-keno`, Apache‑2.0)
+- [x] Keno (reglas y tabla de pagos propias, con RTP exacto por la hipergeométrica)
 
 ## Fase 7: Progresión y online (opcional)
 
