@@ -11,6 +11,7 @@ class Settings extends ChangeNotifier {
   static const _kMusic = 'settings.music';
   static const _kDisclaimer = 'settings.disclaimerAccepted';
   static const _kBlackjackAdvice = 'settings.blackjackAdvice';
+  static const _kPokerTrainer = 'settings.pokerTrainer';
 
   final KeyValueStore _store;
 
@@ -31,6 +32,10 @@ class Settings extends ChangeNotifier {
   /// Modo consejo del blackjack: sugiere la jugada de la estrategia básica.
   bool get blackjackAdvice => _store.getBool(_kBlackjackAdvice) ?? false;
   set blackjackAdvice(bool value) => _write(_kBlackjackAdvice, value);
+
+  /// Modo entrenador del vídeo póker: avisa si el descarte no era el óptimo.
+  bool get pokerTrainer => _store.getBool(_kPokerTrainer) ?? false;
+  set pokerTrainer(bool value) => _write(_kPokerTrainer, value);
 
   void _write(String key, bool value) {
     _store.setBool(key, value);

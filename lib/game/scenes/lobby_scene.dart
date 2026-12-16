@@ -18,8 +18,8 @@ const List<GameDoor> kGameDoors = [
   (label: 'BLACKJACK', route: 'blackjack'),
   (label: 'TRAGAPERRAS', route: 'slots'),
   (label: 'RULETA', route: 'roulette'),
-  (label: 'VÍDEO PÓKER', route: null),
-  (label: 'RASCA Y GANA', route: null),
+  (label: 'VÍDEO PÓKER', route: 'videopoker'),
+  (label: 'RASCA Y GANA', route: 'scratch'),
   (label: "TEXAS HOLD'EM", route: null),
   (label: 'CHO-HAN', route: null),
 ];

@@ -14,10 +14,17 @@ import 'pixel_draw.dart';
 /// Nunca ofrece más de lo que hay en el monedero: si el saldo baja, la apuesta
 /// baja al paso más alto que se puede pagar.
 class BetSelector extends PositionComponent with HasGameReference<BakutoGame> {
-  BetSelector({required this.steps, super.position, double width = 232})
-    : super(size: Vector2(width, 22));
+  BetSelector({
+    required this.steps,
+    super.position,
+    double width = 232,
+    this.label = 'APUESTA',
+  }) : super(size: Vector2(width, 22));
 
   final List<int> steps;
+
+  /// Lo que se elige: APUESTA, PRECIO...
+  final String label;
   int _index = 0;
   bool enabled = true;
 
@@ -77,7 +84,7 @@ class BetSelector extends PositionComponent with HasGameReference<BakutoGame> {
     final cx = size.x / 2;
     _label.render(
       canvas,
-      'APUESTA',
+      label,
       Vector2(cx - 4, 11),
       anchor: Anchor.centerRight,
     );

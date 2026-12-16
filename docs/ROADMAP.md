@@ -90,9 +90,9 @@ memoria entre tiradas. Los tests comprueban que lo que se ve es el resultado sor
 
 ## Fase 4: Vídeo póker y rasca y gana
 
-- [ ] Vídeo póker Jacks or Better 9/6 (lógica portada de `murbar/jacks-or-better`, MIT)
-- [ ] Modo entrenador: indica si el descarte fue óptimo
-- [ ] Rasca y gana con máscara pixel propia (se borra por bloques de píxeles)
+- [x] Vídeo póker Jacks or Better 9/6 (lógica portada de `murbar/jacks-or-better`, MIT)
+- [x] Modo entrenador: indica si el descarte fue óptimo
+- [x] Rasca y gana con máscara pixel propia (se borra por bloques de píxeles)
 
 ## Fase 5: Texas Hold'em contra bots
 

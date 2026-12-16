@@ -11,9 +11,11 @@ import 'scenes/blackjack_scene.dart';
 import 'scenes/credits_scene.dart';
 import 'scenes/disclaimer_scene.dart';
 import 'scenes/lobby_scene.dart';
+import 'scenes/scratch_scene.dart';
 import 'scenes/settings_scene.dart';
 import 'scenes/roulette_scene.dart';
 import 'scenes/slots_scene.dart';
+import 'scenes/video_poker_scene.dart';
 
 /// Juego raíz. Su tamaño es el del lienzo pixel (desde 240×480); el escalado
 /// entero a la pantalla lo hace [PixelViewport].
@@ -46,6 +48,8 @@ class BakutoGame extends FlameGame {
         'blackjack': Route(BlackjackScene.new),
         'slots': Route(SlotsScene.new),
         'roulette': Route(RouletteScene.new),
+        'videopoker': Route(VideoPokerScene.new),
+        'scratch': Route(ScratchScene.new),
         'settings': Route(SettingsScene.new, maintainState: false),
         'credits': Route(CreditsScene.new, maintainState: false),
         'about': Route(AboutScene.new, maintainState: false),

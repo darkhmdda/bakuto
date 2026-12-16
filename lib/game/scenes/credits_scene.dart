@@ -31,9 +31,11 @@ class CreditsScene extends Component with HasGameReference<BakutoGame> {
       'FLUTTER (BSD-3), FLAME (MIT)',
       'CARD_TABLE_ENGINE (MIT)',
       '  DE ABDICOBOS',
+      'JACKS-OR-BETTER (MIT)',
+      '  DE MURBAR',
       'URL_LAUNCHER, SHARED_PREFS (BSD-3)',
       '',
-      'ARTE PIXEL Y CÓDIGO: PROPIOS',
+      'EL RESTO: ARTE Y CÓDIGO PROPIOS',
       'LISTA COMPLETA EN CREDITS.MD',
     ];
     final panel = TextPanel(

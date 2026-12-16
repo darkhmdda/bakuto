@@ -59,6 +59,67 @@ abstract final class CardArt {
     _bitmap(c, _big[card.suit]!, x + 11, y + 17, ink);
   }
 
+  // --- Cartas grandes (vídeo póker) -----------------------------------------
+
+  static const double bigW = 44;
+  static const double bigH = 60;
+
+  static final TextPaint _bigRed = PixelFont.body(
+    color: Palette.lantern,
+    size: 16,
+  );
+  static final TextPaint _bigBlack = PixelFont.body(
+    color: Palette.ink,
+    size: 16,
+  );
+
+  /// Carta de 44×60: el mismo dibujo con los palos a 2 y 3 px por punto.
+  static void drawBig(
+    Canvas c,
+    PlayingCard card,
+    num x,
+    num y, {
+    required bool faceUp,
+  }) {
+    final xx = x.roundToDouble();
+    final yy = y.roundToDouble();
+    if (!faceUp) {
+      Px.box(c, xx, yy, bigW, bigH, fill: Palette.lantern);
+      Px.rect(c, xx + 3, yy + 3, bigW - 6, 1, Palette.gold);
+      Px.rect(c, xx + 3, yy + bigH - 4, bigW - 6, 1, Palette.gold);
+      Px.rect(c, xx + 3, yy + 3, 1, bigH - 6, Palette.gold);
+      Px.rect(c, xx + bigW - 4, yy + 3, 1, bigH - 6, Palette.gold);
+      for (var r = 6; r < bigH - 5; r += 4) {
+        for (var k = 6 + ((r ~/ 4).isOdd ? 2 : 0); k < bigW - 5; k += 4) {
+          Px.rect(c, xx + k, yy + r, 1, 1, Palette.lanternDark);
+        }
+      }
+      _bitmap(c, _big[Suit.diamonds]!, xx + 15, yy + 23, Palette.gold, 2);
+      return;
+    }
+    Px.box(
+      c,
+      xx,
+      yy,
+      bigW,
+      bigH,
+      fill: Palette.paper,
+      highlight: Palette.goldLight,
+    );
+    final red = isRed(card.suit);
+    final ink = red ? Palette.lantern : Palette.ink;
+    (red ? _bigRed : _bigBlack).render(c, card.value, Vector2(xx + 4, yy + 2));
+    _bitmap(c, _small[card.suit]!, xx + 5, yy + 19, ink, 1);
+    final face = card.value == 'J' || card.value == 'Q' || card.value == 'K';
+    if (face) {
+      Px.rect(c, xx + 7, yy + 27, 31, 1, Palette.gold);
+      Px.rect(c, xx + 7, yy + 55, 31, 1, Palette.gold);
+      Px.rect(c, xx + 7, yy + 27, 1, 29, Palette.gold);
+      Px.rect(c, xx + 37, yy + 27, 1, 29, Palette.gold);
+    }
+    _bitmap(c, _big[card.suit]!, xx + 12, yy + 31, ink, 3);
+  }
+
   /// Dorso: rojo farolillo con marco dorado y rombos.
   static void back(Canvas c, double x, double y) {
     Px.box(c, x, y, w, h, fill: Palette.lantern);
@@ -79,8 +140,9 @@ abstract final class CardArt {
     List<String> rows,
     double x,
     double y,
-    Color color,
-  ) {
+    Color color, [
+    int scale = 1,
+  ]) {
     for (var r = 0; r < rows.length; r++) {
       final row = rows[r];
       var start = -1;
@@ -88,7 +150,14 @@ abstract final class CardArt {
         final on = i < row.length && row[i] == 'X';
         if (on && start < 0) start = i;
         if (!on && start >= 0) {
-          Px.rect(c, x + start, y + r, i - start, 1, color);
+          Px.rect(
+            c,
+            x + start * scale,
+            y + r * scale,
+            (i - start) * scale,
+            scale,
+            color,
+          );
           start = -1;
         }
       }
