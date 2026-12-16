@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/text.dart';
@@ -35,6 +36,14 @@ abstract final class Px {
     rect(c, x, y, w, h, border);
     rect(c, x + 1, y + 1, w - 2, h - 2, fill);
     if (highlight != null) rect(c, x + 1, y + 1, w - 2, 1, highlight);
+  }
+
+  /// Círculo relleno de radio [r] centrado en ([cx], [cy]), hecho de filas.
+  static void disc(Canvas c, num cx, num cy, int r, Color color) {
+    for (var dy = -r; dy <= r; dy++) {
+      final half = (math.sqrt(r * r - dy * dy) + 0.3).floor();
+      rect(c, cx - half, cy + dy, 2 * half + 1, 1, color);
+    }
   }
 
   /// Ficha dorada de 7×7.

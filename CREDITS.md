@@ -35,4 +35,4 @@ proyecto, sintetizada con `tool/musica.py`; no usa muestras ni melodías de terc
 
 ## Arte
 
-El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, icono, fondos) está dibujado por código en el propio proyecto.
+El arte pixel actual (farolillos, cartel de neón, fichas, naipes, tapete, símbolos de la tragaperras, rueda y tapete de la ruleta, icono, fondos) está dibujado por código en el propio proyecto.

@@ -83,10 +83,10 @@ memoria entre tiradas. Los tests comprueban que lo que se ve es el resultado sor
 
 ## Fase 3: Ruleta
 
-- [ ] Ruleta europea (37) y americana (38)
-- [ ] Tapete de apuestas táctil: plenos, caballos, docenas, rojo/negro…
-- [ ] Rueda con giro en frames pre‑dibujados (no rotar el sprite)
-- [ ] Historial de números y estadísticas de la sesión
+- [x] Ruleta europea (37) y americana (38)
+- [x] Tapete de apuestas táctil: plenos, caballos, docenas, rojo/negro…
+- [x] Rueda con giro en frames pre‑dibujados (no rotar el sprite)
+- [x] Historial de números y estadísticas de la sesión
 
 ## Fase 4: Vídeo póker y rasca y gana
 
