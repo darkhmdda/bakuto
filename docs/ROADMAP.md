@@ -125,7 +125,7 @@ Se elige según las ganas; no hace falta hacerlas todas.
 - [x] Pruebas en varios tamaños de pantalla y en móviles modestos (capturas de 480×800 a 1440×3200 y textos cacheados para gastar menos)
 - [x] Página del repo: capturas, banner animado e instrucciones de instalación (sin GIF: el banner SVG animado hace ese papel)
 - [x] Notas de versión claras en cada release
-- [ ] Versión 1.0.0 publicada en GitHub Releases
+- [x] Versión 1.0.0 publicada en GitHub Releases
 
 ## Mejoras futuras (después de la v1)
 
