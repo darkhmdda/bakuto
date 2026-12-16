@@ -18,7 +18,7 @@ Mantener sincronizado con la pantalla de créditos (`lib/game/scenes/credits_sce
 | Recurso | Autor | Licencia | Archivo |
 |---|---|---|---|
 | Casino Audio 1.1 | Kenney (kenney.nl) | CC0 1.0 | `assets/audio/kenney_casino/License.txt` |
-| Interface Sounds, Impact Sounds, RPG Audio | Kenney (kenney.nl) | CC0 1.0 | `assets/audio/libres/LICENCIAS.md` |
+| Impact Sounds, RPG Audio | Kenney (kenney.nl) | CC0 1.0 | `assets/audio/libres/LICENCIAS.md` |
 | Oculus Audio Pack 01 | Oculus VR, LLC | CC BY 4.0 | `assets/audio/libres/LICENCIAS.md` |
 
 Crédito del Oculus Audio Pack, como pide su licencia: "Oculus Audio Pack 01" by
@@ -30,8 +30,9 @@ transcoded from the original WAVs. En Bakuto se usan recortados y normalizados
 La música de fondo (`assets/audio/musica/garito.ogg`) es una composición propia del
 proyecto, sintetizada con `tool/musica.py`; no usa muestras ni melodías de terceros.
 
-Los efectos de `assets/audio/efectos/` (bola de la ruleta, bolas y aciertos del
-keno y reparto del baccarat) también son propios, sintetizados con `tool/efectos.py`.
+Los efectos de `assets/audio/efectos/` (bola de la ruleta, rodillos y
+campanillas de la tragaperras, rascar, bolas y aciertos del keno y reparto del
+baccarat) también son propios, sintetizados con `tool/efectos.py`.
 
 ## Código
 

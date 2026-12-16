@@ -1,8 +1,7 @@
 # Licencias de los efectos de esta carpeta
 
 Preparados con `tool/sonidos_libres.py`: recortados, normalizados, pasados a
-mono y convertidos a OGG Vorbis. Algunos se han acortado con un fundido final;
-`rodillos.ogg` combina clics de Kenney con un zumbido sintetizado.
+mono y convertidos a OGG Vorbis. Algunos se han acortado con un fundido final.
 
 ## Oculus Audio Pack 01 (CC BY 4.0)
 
@@ -17,7 +16,6 @@ como se indica arriba.
 
 ## Kenney (CC0 1.0)
 
-`rascar-*` (Interface Sounds), `rodillo-para-*` y `cubilete-*` (Impact
-Sounds), `puerta-*` (RPG Audio) y los clics de `rodillos`: Kenney
+`rodillo-para-*` y `cubilete-*` (Impact Sounds) y `puerta-*` (RPG Audio): Kenney
 (www.kenney.nl), Creative Commons Zero
 (https://creativecommons.org/publicdomain/zero/1.0/).

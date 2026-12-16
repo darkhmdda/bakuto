@@ -5,7 +5,7 @@ de pico y convierte a OGG mono en assets/audio/libres/. Los créditos y las
 licencias están en CREDITS.md y en assets/audio/libres/LICENCIAS.md.
 
 Fuentes:
-  - Kenney (kenney.nl), CC0 1.0: Interface Sounds, Impact Sounds y RPG Audio.
+  - Kenney (kenney.nl), CC0 1.0: Impact Sounds y RPG Audio.
   - "Oculus Audio Pack 01" de Oculus VR, LLC, CC BY 4.0, tal como lo publica
     facebookincubator/Meta-open-sound (renombrado a UCS, vistas previas OGG).
 
@@ -40,9 +40,6 @@ OCULUS_FILES = {
     'turno': ('UIAlert_Notification_OS_05', 0, None, 0.05),
 }
 KENNEY_FILES = {
-    'rascar-1': ('interface-sounds', 'scratch_001'),
-    'rascar-2': ('interface-sounds', 'scratch_002'),
-    'rascar-3': ('interface-sounds', 'scratch_003'),
     'rodillo-para-1': ('impact-sounds', 'impactGeneric_light_000'),
     'rodillo-para-2': ('impact-sounds', 'impactGeneric_light_001'),
     'rodillo-para-3': ('impact-sounds', 'impactGeneric_light_002'),
@@ -117,22 +114,6 @@ def fade(x, secs):
     return x
 
 
-def rodillos(ticks):
-    """Bucle de 0,6 s: 12 clics reales de Kenney (un símbolo que pasa cada
-    50 ms) sobre un zumbido grave muy suave; el final casa con el principio."""
-    dur = 0.6
-    n = int(dur * SR)
-    t = np.arange(n) / SR
-    buf = np.sin(2 * np.pi * 100 * t) * 0.04 + np.sin(2 * np.pi * 200 * t) * 0.015
-    rng = np.random.default_rng(7)
-    for k in range(12):
-        tick = ticks[k % len(ticks)] * (0.75 + 0.25 * rng.random())
-        at = int(k * n / 12)
-        end = min(n, at + len(tick))
-        buf[at:end] += tick[:end - at]
-    return buf
-
-
 if __name__ == '__main__':
     fetch()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -144,6 +125,3 @@ if __name__ == '__main__':
         save(dest, fade(x, fd))
     for dest, (pack, name) in KENNEY_FILES.items():
         save(dest, trim_silence(load(kenney_path(pack, name))))
-    ticks = [trim_silence(load(kenney_path('interface-sounds', f'tick_00{i}')))
-             for i in (1, 2, 4)]
-    save('rodillos', rodillos(ticks), peak=0.6)

@@ -26,8 +26,11 @@ enum Sfx {
   /// La bola rodando por la pista hasta caer en la casilla (3,4 s).
   ruletaGiro('ruleta-giro', 1, dir: _own),
 
-  /// Clics de los rodillos; suena en bucle con [SoundPlayer.loop].
-  rodillos('rodillos', 1, dir: _free),
+  /// Motor y tictac de los rodillos; suena en bucle con [SoundPlayer.loop].
+  rodillos('rodillos', 1, dir: _own),
+
+  /// Campanillas de la tragaperras al ganar, aunque sea poco.
+  tragaperrasPremio('tragaperras-premio', 1, dir: _own),
   rodilloPara('rodillo-para', 3, dir: _free),
   palanca('palanca', 2, dir: _free),
   premio('premio', 1, dir: _free),
@@ -37,7 +40,7 @@ enum Sfx {
   rango('rango', 1, dir: _free),
   bola('bola', 3, dir: _own),
   acierto('acierto', 1, dir: _own),
-  rascar('rascar', 3, dir: _free),
+  rascar('rascar', 3, dir: _own),
   turno('turno', 1, dir: _free),
   cubilete('cubilete', 2, dir: _free),
   repartir('repartir', 2, dir: _own),

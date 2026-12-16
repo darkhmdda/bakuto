@@ -297,7 +297,7 @@ Los recursos de terceros conservan sus propias licencias libres; la lista comple
 | Recurso | Licencia |
 |---|---|
 | Fuentes Silkscreen y DotGothic16 | SIL Open Font License 1.1 |
-| Efectos de sonido *Casino Audio*, *Interface Sounds*, *Impact Sounds* y *RPG Audio* (Kenney) | CC0 (dominio público) |
+| Efectos de sonido *Casino Audio*, *Impact Sounds* y *RPG Audio* (Kenney) | CC0 (dominio público) |
 | Efectos de sonido *Oculus Audio Pack 01* (Oculus VR, LLC) | CC BY 4.0 |
 | Flutter · Flame · shared_preferences · flame_audio · url_launcher | BSD‑3 · MIT · BSD‑3 · MIT · BSD‑3 |
 | card_table_engine (blackjack y hold'em) · jacks-or-better (vídeo póker) | MIT · MIT |

@@ -6,6 +6,11 @@ Genera en assets/audio/efectos/ (OGG Vorbis, mono, 32 kHz):
   bola-1..3        bola de keno que sale
   acierto          campanita de acierto (keno)
   repartir-1..2    carta que sale del sabot (baccarat)
+  rodillos         bucle de los rodillos girando: zumbido del motor y el
+                   tictac de los símbolos al pasar (tragaperras)
+  tragaperras-premio  campanillas de la máquina al ganar (tragaperras)
+  rascar-1..3      moneda que rasca el cartón: ruido grave y granulado, sin
+                   agudos (rasca y gana)
 
 Los demás efectos son grabaciones con licencia abierta (tool/sonidos_libres.py).
 
@@ -120,6 +125,60 @@ def ruleta_giro():
 
 
 
+# --- Tragaperras ---------------------------------------------------------------
+def rodillos():
+    """Bucle exacto de 1 s: 20 símbolos por segundo y el motor de fondo."""
+    n = SR
+    r = np.random.default_rng(7)
+    # Zumbido: ruido grave hecho cíclico (el final funde con el principio).
+    extra = int(0.1 * SR)
+    hum = lowpass(r.uniform(-1, 1, n + extra), 0.93)
+    fade = np.linspace(0, 1, extra)
+    hum[:extra] = hum[:extra] * fade + hum[n:] * (1 - fade)
+    hum = hum[:n]
+    t = t_(1.0)
+    motor = 0.35 * np.sin(2 * np.pi * 95 * t) + 0.15 * np.sin(2 * np.pi * 190 * t)
+    buf = (hum * 1.6 + motor * 0.25) * (0.8 + 0.2 * np.sin(2 * np.pi * 20 * t))
+    # Tictac suave de plástico: grave y corto, con algo de variación.
+    for k in range(20):
+        tick = click(0.012, 900 + r.uniform(-80, 80), 650)
+        tick = np.concatenate([tick, np.zeros(1)])
+        at = int(k * SR / 20)
+        j = min(n, at + len(tick))
+        buf[at:j] += tick[: j - at] * (0.55 + r.uniform(-0.08, 0.08))
+    return buf
+
+
+def tragaperras_premio():
+    """Campanillas que suben y repican, como la máquina al pagar."""
+    buf = np.zeros(int(1.5 * SR))
+    seq = [7, 9, 10, 12, 10, 12, 14, 12, 14]
+    for k, d in enumerate(seq):
+        place(buf, bell(freq(note(d, 4)), 0.5, 7), k * 0.085, 0.7)
+    place(buf, bell(freq(note(15, 4)), 0.8, 3.5), len(seq) * 0.085, 0.9)
+    place(buf, bell(freq(note(12, 4)), 0.8, 3.5), len(seq) * 0.085, 0.5)
+    return buf
+
+
+# --- Rasca y gana -----------------------------------------------------------------
+def rascar(seed):
+    """Moneda sobre el cartón: granos graves, sin pitidos agudos."""
+    r = np.random.default_rng(100 + seed)
+    dur = 0.16
+    t = t_(dur)
+    noise = lowpass(r.uniform(-1, 1, len(t)), 0.82)  # corta por encima de ~1 kHz
+    noise = highpass(noise, 0.97)  # y sin retumbo
+    grains = np.zeros(len(t))
+    at = 0.0
+    while at < dur:
+        g = np.hanning(int(r.uniform(0.006, 0.014) * SR))
+        place(grains, g * r.uniform(0.4, 1.0), at, 1.0)
+        at += r.uniform(0.008, 0.02)
+    env = np.sin(np.pi * t / dur) ** 0.6
+    # Paso bajo doble después de los granos: nada de chillidos.
+    return lowpass(lowpass(noise * grains * env, 0.8), 0.8)
+
+
 # --- Keno y baccarat ---------------------------------------------------------------
 def bola(pitch):
     t = t_(0.14)
@@ -154,6 +213,10 @@ def repartir(seed):
 
 
 if __name__ == '__main__':
+    save('rodillos', rodillos(), peak=0.6)
+    save('tragaperras-premio', tragaperras_premio(), peak=0.75)
+    for i in range(1, 4):
+        save(f'rascar-{i}', rascar(i), peak=0.45)
     save('ruleta-giro', ruleta_giro())
     for i, p in enumerate([520, 600, 680], 1):
         save(f'bola-{i}', bola(p), peak=0.7)

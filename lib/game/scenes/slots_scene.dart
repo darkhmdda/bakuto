@@ -254,6 +254,9 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     _humming = false;
     final r = _result;
     if (r != null) {
+      // Toda línea ganadora suena; los premios que superan la apuesta
+      // traen además la fanfarria y la lluvia de fichas.
+      if (r.win > 0) game.sounds.play(Sfx.tragaperrasPremio, volume: 0.8);
       game.celebrate(r.win, r.bet);
       game.recordRound(RoundEvent(GameId.slots, wagered: r.bet, payout: r.win));
     }
