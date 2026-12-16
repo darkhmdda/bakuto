@@ -6,6 +6,7 @@ import 'package:flame/events.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/roulette/roulette.dart';
 import '../bakuto_game.dart';
@@ -181,7 +182,17 @@ class RouletteScene extends Component with HasGameReference<BakutoGame> {
   void reveal() {
     counter.hidden = 0;
     final l = last;
-    if (l != null) game.celebrate(l.returned, l.wagered);
+    if (l != null) {
+      game.celebrate(l.returned, l.wagered);
+      game.recordRound(
+        RoundEvent(
+          GameId.roulette,
+          wagered: l.wagered,
+          payout: l.returned,
+          tags: {if (l.winners.any((b) => b.numbers.length == 1)) 'pleno'},
+        ),
+      );
+    }
   }
 
   @override

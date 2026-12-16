@@ -9,6 +9,7 @@ import 'package:flame/events.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/video_poker/jacks_or_better.dart';
 import '../bakuto_game.dart';
@@ -228,9 +229,19 @@ class VideoPokerScene extends Component with HasGameReference<BakutoGame> {
     final wasRevealing = revealing;
     _t += dt;
     if (wasRevealing && !revealing) {
-      if (session.phase == PokerPhase.resultado && counter.hidden > 0) {
-        game.celebrate(counter.hidden, session.bet);
-        counter.hidden = 0;
+      if (session.phase == PokerPhase.resultado) {
+        if (counter.hidden > 0) {
+          game.celebrate(counter.hidden, session.bet);
+          counter.hidden = 0;
+        }
+        game.recordRound(
+          RoundEvent(
+            GameId.videoPoker,
+            wagered: session.bet,
+            payout: session.win,
+            tags: {if (session.result == PokerHand.escaleraReal) 'real'},
+          ),
+        );
       }
     }
     final phase = session.phase;

@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/chohan/chohan.dart';
 import '../bakuto_game.dart';
@@ -182,6 +183,12 @@ class ChohanScene extends Component with HasGameReference<BakutoGame> {
       if (counter.hidden > 0) {
         game.celebrate(counter.hidden, lastRound?.bet ?? counter.hidden);
         counter.hidden = 0;
+      }
+      final round = lastRound;
+      if (round != null) {
+        game.recordRound(
+          RoundEvent(GameId.chohan, wagered: round.bet, payout: round.payout),
+        );
       }
     }
 

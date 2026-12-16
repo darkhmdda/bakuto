@@ -6,6 +6,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/scratch/scratch_card.dart';
 import '../bakuto_game.dart';
@@ -98,6 +99,7 @@ class ScratchScene extends Component with HasGameReference<BakutoGame> {
     final t = scratch.buy(prices.value);
     if (t == null) return;
     ticket = t;
+    _recorded = false;
     counter.hidden = t.win;
     mask.fillRange(0, mask.length, 1);
     open.fillRange(0, 9, false);
@@ -186,7 +188,17 @@ class ScratchScene extends Component with HasGameReference<BakutoGame> {
     }
   }
 
+  /// La ronda del boleto actual ya está apuntada en las estadísticas.
+  bool _recorded = false;
+
   void _checkDone() {
+    final t = ticket;
+    if (finished && t != null && !_recorded) {
+      _recorded = true;
+      game.recordRound(
+        RoundEvent(GameId.scratch, wagered: t.price, payout: t.win),
+      );
+    }
     // Al descubrir la última casilla se enseña el premio en el contador.
     if (finished && counter.hidden > 0) {
       game.celebrate(counter.hidden, ticket!.price);

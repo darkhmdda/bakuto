@@ -7,6 +7,7 @@ import 'package:card_table_engine/card_table_engine.dart';
 import 'package:flame/components.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/holdem/holdem_session.dart';
 import '../bakuto_game.dart';
@@ -258,6 +259,7 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
         return;
       }
     }
+    _handStart = s.myStack;
     s.startHand();
     _phase = _Phase.jugando;
     shownBoard = 0;
@@ -432,8 +434,20 @@ class HoldemScene extends Component with HasGameReference<BakutoGame> {
     _layoutControls(myTurn: myTurn, over: _phase == _Phase.fin);
   }
 
+  /// Fichas delante al empezar la mano: lo que falte al final (sin contar
+  /// el bote ganado) es lo que se apostó.
+  int _handStart = 0;
+
   void _finishHand(HandOutcome out) {
     final s = session!;
+    final won = out.payouts[HoldemSession.you] ?? 0;
+    game.recordRound(
+      RoundEvent(
+        GameId.holdem,
+        wagered: math.max(0, _handStart - (s.myStack - won)),
+        payout: won,
+      ),
+    );
     _phase = _Phase.fin;
     final mine = out.payouts[HoldemSession.you] ?? 0;
     final names = out.winners.join(' Y ');

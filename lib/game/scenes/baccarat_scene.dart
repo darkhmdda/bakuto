@@ -6,6 +6,7 @@ import 'package:flame/events.dart';
 import 'package:card_table_engine/card_table_engine.dart' show PlayingCard;
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/baccarat/baccarat.dart';
 import '../bakuto_game.dart';
@@ -164,6 +165,18 @@ class BaccaratScene extends Component with HasGameReference<BakutoGame> {
   }
 
   void _finish(BaccaratRound r) {
+    game.recordRound(
+      RoundEvent(
+        GameId.baccarat,
+        wagered: r.staked,
+        payout: r.payout,
+        tags: {
+          if (r.coup.winner == BaccaratSpot.empate &&
+              (r.stakes[BaccaratSpot.empate] ?? 0) > 0)
+            'empate',
+        },
+      ),
+    );
     if (counter.hidden > 0) {
       counter.hidden = 0;
       game.celebrate(r.payout, r.staked);

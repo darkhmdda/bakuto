@@ -69,7 +69,7 @@ blackjack), sin rendición y sin regla "Charlie". Apuesta mínima: 10 fichas.
 - [x] Tabla de pagos y RTP objetivo **documentado** (≈95 %)
 - [x] Sin trucos de *casi gana* forzados
 - [x] Símbolos pixel con temática Bakuto (sake, abanico, farolillo, koi, daruma y sello dorado 博)
-- [ ] Probarlo en el móvil real
+- [x] Probarlo en el móvil real
 
 Cómo funcionan (`lib/games/slots/`): cada rodillo es una tira fija de 32 posiciones y en
 cada tirada se elige una posición al azar, uniforme y por separado en cada rodillo. Lo que
@@ -108,15 +108,13 @@ Se elige según las ganas; no hace falta hacerlas todas.
 
 - [x] Chō‑han (丁半): par o impar con dos dados, el juego clásico de los bakuto
 - [x] Baccarat
-- [ ] Craps (referencia de reglas: `Guarrdon/craps`, MIT)
+- [ ] ~~Craps~~ (se eligió el keno; queda como posible mejora)
 - [x] Keno (reglas y tabla de pagos propias, con RTP exacto por la hipergeométrica)
 
-## Fase 7: Progresión y online (opcional)
+## Fase 7: Progresión
 
-- [ ] Estadísticas por juego y logros
-- [ ] Rangos de bakuto (de novato a oyabun) según las partidas jugadas, **no** según el dinero
-- [ ] Supabase: cuenta, copia del saldo en la nube y rankings
-- [ ] Nada de lo online permite comprar ni transferir fichas
+- [x] Estadísticas por juego y 20 logros, con aviso y sonido al desbloquearlos
+- [x] Rangos de bakuto (de novato a oyabun) según las partidas jugadas, **no** según el dinero
 
 ## Fase 8: Pulido y lanzamiento en GitHub
 
@@ -128,6 +126,14 @@ Se elige según las ganas; no hace falta hacerlas todas.
 - [ ] Página del repo: capturas, GIF de juego e instrucciones de instalación
 - [ ] Notas de versión claras en cada release
 - [ ] Versión 1.0.0 publicada en GitHub Releases
+
+## Mejoras futuras (después de la v1)
+
+Fuera del plan de la 1.0; ideas para más adelante.
+
+- Online con Supabase: cuenta, copia del saldo en la nube y rankings. Nada de lo
+  online permitiría comprar ni transferir fichas.
+- Craps (referencia de reglas: `Guarrdon/craps`, MIT).
 
 ---
 

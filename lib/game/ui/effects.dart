@@ -115,3 +115,101 @@ class _Coin {
   double x, y, vx, vy;
   final double delay;
 }
+
+/// Cartel que baja desde arriba al desbloquear un logro o subir de rango.
+/// Si llegan varios, salen uno detrás de otro. Solo dibuja; no recibe
+/// toques.
+class AchievementToast extends PositionComponent with HasGameReference {
+  AchievementToast({required this.onShow}) : super(priority: kOverlayPriority);
+
+  /// Se llama al empezar a enseñar cada cartel (para su sonido).
+  final void Function(ToastItem item) onShow;
+
+  final List<ToastItem> _queue = [];
+  ToastItem? _current;
+  double _t = 0;
+
+  /// Espera antes del primero: así no pisa la melodía del premio.
+  double _wait = 0;
+
+  static const slide = 0.25;
+  static const hold = 2.4;
+  static const double w = 200;
+  static const double h = 34;
+
+  final _head = PixelFont.body(color: Palette.goldLight);
+  final _title = PixelFont.body();
+
+  List<ToastItem> get pending => [?_current, ..._queue];
+
+  void show(ToastItem item) {
+    if (_current == null && _queue.isEmpty) _wait = 0.6;
+    _queue.add(item);
+  }
+
+  @override
+  void update(double dt) {
+    if (_current == null) {
+      if (_queue.isEmpty) return;
+      _wait -= dt;
+      if (_wait > 0) return;
+      _current = _queue.removeAt(0);
+      _t = 0;
+      onShow(_current!);
+      return;
+    }
+    _t += dt;
+    if (_t >= hold + 2 * slide) _current = null;
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final item = _current;
+    if (item == null) return;
+    final k = _t < slide
+        ? _t / slide
+        : (_t > hold + slide ? 1 - (_t - hold - slide) / slide : 1.0);
+    final top = ((game.size.y - kBaseHeight) / 2).floorToDouble();
+    final x = ((game.size.x - w) / 2).floorToDouble();
+    final y = (top + 4 - (1 - k) * (h + 8)).roundToDouble();
+    Px.rect(canvas, x + 1, y + h, w - 1, 1, Palette.ink);
+    Px.box(
+      canvas,
+      x,
+      y,
+      w,
+      h,
+      fill: Palette.woodDark,
+      border: Palette.gold,
+      highlight: Palette.goldLight,
+    );
+    _medal(canvas, x + 6, y + 6, item.rank);
+    _head.render(canvas, item.heading, Vector2(x + 34, y + 7));
+    _title.render(canvas, item.title, Vector2(x + 34, y + 19));
+  }
+
+  /// Medalla de 22×22: dorada para los logros, roja para los rangos.
+  void _medal(Canvas c, double x, double y, bool rank) {
+    final main = rank ? Palette.lantern : Palette.gold;
+    final dark = rank ? Palette.lanternDark : Palette.goldDark;
+    // Cinta.
+    Px.rect(c, x + 5, y, 4, 7, Palette.neonCyan);
+    Px.rect(c, x + 13, y, 4, 7, Palette.neonPink);
+    Px.disc(c, x + 11, y + 13, 8, Palette.ink);
+    Px.disc(c, x + 11, y + 13, 7, dark);
+    Px.disc(c, x + 11, y + 13, 5, main);
+    Px.rect(c, x + 8, y + 10, 2, 2, Palette.goldLight);
+    // Estrella sencilla.
+    Px.rect(c, x + 10, y + 10, 3, 7, Palette.paper);
+    Px.rect(c, x + 8, y + 12, 7, 3, Palette.paper);
+  }
+}
+
+/// Un aviso del cartel.
+class ToastItem {
+  const ToastItem(this.heading, this.title, {this.rank = false});
+
+  final String heading;
+  final String title;
+  final bool rank;
+}

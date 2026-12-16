@@ -81,6 +81,7 @@ const List<GameDoor> kGameDoors = [
 /// Vestíbulo del garito: cartel de neón, saldo y puertas a los juegos.
 class LobbyScene extends Component with HasGameReference<BakutoGame> {
   late PixelButton _refill;
+  late TextComponent _rank;
 
   @override
   Future<void> onLoad() async {
@@ -96,6 +97,21 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
         position: Vector2(w - 72, top + 8),
         color: Palette.wood,
         onPressed: () => game.router.pushNamed('settings'),
+      ),
+    );
+    add(
+      PixelButton(
+        label: 'LOGROS',
+        size: Vector2(56, 16),
+        position: Vector2(w - 132, top + 8),
+        color: Palette.goldDark,
+        onPressed: () => game.router.pushNamed('logros'),
+      ),
+    );
+    add(
+      _rank = TextComponent(
+        textRenderer: PixelFont.body(color: Palette.greyLight),
+        position: Vector2(8, top + 26),
       ),
     );
 
@@ -150,6 +166,8 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
   @override
   void update(double dt) {
     _refill.enabled = game.wallet.canClaimDaily;
+    final rank = 'RANGO ${game.progress.rank.title}';
+    if (_rank.text != rank) _rank.text = rank;
   }
 }
 

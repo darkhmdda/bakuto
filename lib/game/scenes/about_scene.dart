@@ -14,6 +14,7 @@ import '../bakuto_game.dart';
 import '../ui/night_backdrop.dart';
 import '../ui/pixel_button.dart';
 import '../ui/pixel_draw.dart';
+import '../ui/pixel_scroll.dart';
 
 /// Ajustes → Acerca de: versión instalada, enlace a las descargas y las notas
 /// de cada versión (se despliegan al tocarlas; la lista se desliza).
@@ -55,7 +56,11 @@ class AboutScene extends Component with HasGameReference<BakutoGame> {
 
 /// Lista deslizable con la cabecera, el enlace y las notas de versión.
 class AboutList extends PositionComponent
-    with HasGameReference<BakutoGame>, DragCallbacks, TapCallbacks {
+    with
+        HasGameReference<BakutoGame>,
+        DragCallbacks,
+        TapCallbacks,
+        PixelScroll {
   AboutList({required this.logo, super.position, super.size});
 
   final Sprite logo;
@@ -64,8 +69,6 @@ class AboutList extends PositionComponent
   final Set<String> expanded = {
     if (kChangelog.isNotEmpty) kChangelog.first.version,
   };
-
-  double scroll = 0;
 
   final _name = PixelFont.title(color: Palette.paper);
   final _text = PixelFont.body();
@@ -89,10 +92,9 @@ class AboutList extends PositionComponent
     return 30 + lines * _lineH + n.items.length * 3 + 4;
   }
 
+  @override
   double get contentHeight =>
       _notesY + 16 + kChangelog.fold(0.0, (t, n) => t + _noteHeight(n) + 4);
-
-  double get maxScroll => math.max(0, contentHeight - size.y);
 
   /// Líneas ya cortadas de cada nota: medir texto es caro y antes se hacía
   /// en cada fotograma.
@@ -118,59 +120,6 @@ class AboutList extends PositionComponent
     }
     if (line.isNotEmpty) out.add(line);
     return out;
-  }
-
-  // --- Gestos -----------------------------------------------------------------
-
-  /// Velocidad del desplazamiento con inercia (píxeles del juego por segundo).
-  double velocity = 0;
-  bool _dragging = false;
-  double _clock = 0;
-  double _lastDrag = 0;
-
-  @override
-  void onDragStart(DragStartEvent event) {
-    super.onDragStart(event);
-    _dragging = true;
-    velocity = 0;
-    _lastDrag = _clock;
-  }
-
-  @override
-  void onDragUpdate(DragUpdateEvent event) {
-    final dy = -event.localDelta.y;
-    scroll = (scroll + dy).clamp(0, maxScroll);
-    // Velocidad suavizada; varios eventos en el mismo fotograma cuentan como
-    // un intervalo mínimo para no disparar la cifra.
-    final dt = math.max(1 / 120, _clock - _lastDrag);
-    velocity = 0.6 * (dy / dt) + 0.4 * velocity;
-    _lastDrag = _clock;
-  }
-
-  @override
-  void onDragEnd(DragEndEvent event) {
-    super.onDragEnd(event);
-    _dragging = false;
-    // Si el dedo se paró antes de soltar, no hay inercia.
-    if (_clock - _lastDrag > 0.08) velocity = 0;
-    velocity = velocity.clamp(-1500, 1500);
-  }
-
-  @override
-  void onDragCancel(DragCancelEvent event) {
-    super.onDragCancel(event);
-    _dragging = false;
-    velocity = 0;
-  }
-
-  @override
-  void update(double dt) {
-    _clock += dt;
-    if (_dragging || velocity == 0) return;
-    final next = scroll + velocity * dt;
-    scroll = next.clamp(0, maxScroll);
-    velocity *= math.exp(-3.5 * dt);
-    if (velocity.abs() < 6 || scroll != next) velocity = 0;
   }
 
   @override
@@ -222,12 +171,7 @@ class AboutList extends PositionComponent
   @override
   void render(Canvas canvas) {
     final c = canvas;
-    c.save();
-    c.clipRect(Rect.fromLTWH(0, 0, size.x, size.y));
-    // Se desplaza a píxel físico (no a píxel del juego, que en un móvil son
-    // 3 o 4 físicos y daba saltos): todo se mueve junto y sigue nítido.
-    final k = game.pixelScale;
-    c.translate(0, -(scroll * k).roundToDouble() / k);
+    beginScroll(c);
 
     // Cabecera: icono, nombre y versión.
     logo.render(

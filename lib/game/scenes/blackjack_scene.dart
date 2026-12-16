@@ -6,6 +6,7 @@ import 'package:card_table_engine/card_table_engine.dart';
 import 'package:flame/components.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/blackjack/basic_strategy.dart';
 import '../../games/blackjack/blackjack_session.dart';
@@ -258,6 +259,17 @@ class BlackjackScene extends Component with HasGameReference<BakutoGame> {
     _resultText = text;
     _resultColor = color;
     if (r.net > 0) game.celebrate(r.net * 2, r.net);
+    game.recordRound(
+      RoundEvent(
+        GameId.blackjack,
+        wagered: r.returned - r.net,
+        payout: r.returned,
+        tags: {
+          if (r.outcome == BlackjackOutcome.blackjack) 'blackjack',
+          if (r.outcome == BlackjackOutcome.charlie) 'charlie',
+        },
+      ),
+    );
     _stage = _Stage.betting;
     _bet = _clampBet(_lastBet);
     _show(_betButtons);

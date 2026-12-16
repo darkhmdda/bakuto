@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:bakuto/app.dart';
+import 'package:bakuto/core/progress.dart';
 import 'package:bakuto/core/settings.dart';
 import 'package:bakuto/core/storage.dart';
 import 'package:bakuto/core/wallet.dart';
@@ -82,6 +83,10 @@ void main() {
       expect(scene.chohan.rounds, 10);
       expect(wins, greaterThan(0));
       expect(wins, lessThan(10));
+      // Cada ronda queda en las estadísticas.
+      final st = game.progress.stats(GameId.chohan);
+      expect(st.played, 10);
+      expect(st.won, wins);
     },
   );
 }

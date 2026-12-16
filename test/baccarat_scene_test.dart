@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:bakuto/app.dart';
+import 'package:bakuto/core/progress.dart';
 import 'package:bakuto/core/settings.dart';
 import 'package:bakuto/core/storage.dart';
 import 'package:bakuto/core/wallet.dart';
@@ -80,6 +81,8 @@ void main() {
     }
     expect(outcomes.length, greaterThan(1));
     expect(scene.session.history.length, 12);
+    expect(game.progress.stats(GameId.baccarat).played, 12);
+    expect(game.progress.stats(GameId.baccarat).wagered, 12 * 60);
 
     scene.clear();
     expect(scene.session.staked, 0);

@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/keno/keno.dart';
 import '../bakuto_game.dart';
@@ -186,6 +187,9 @@ class KenoScene extends Component with HasGameReference<BakutoGame> {
           game.celebrate(counter.hidden, r.bet);
           counter.hidden = 0;
         }
+        game.recordRound(
+          RoundEvent(GameId.keno, wagered: r.bet, payout: r.win),
+        );
       }
     }
     final editing = _canEdit;

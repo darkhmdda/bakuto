@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'core/music.dart';
+import 'core/progress.dart';
 import 'core/settings.dart';
 import 'core/sound.dart';
 import 'core/storage.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
     wallet: Wallet(store),
     settings: settings,
     sounds: sounds,
+    progress: Progress(store),
   );
   runApp(BakutoApp(game: game));
 }

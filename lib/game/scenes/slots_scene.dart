@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 
 import '../../core/pixel.dart';
+import '../../core/progress.dart';
 import '../../core/sound.dart';
 import '../../games/slots/slot_machine.dart';
 import '../../games/slots/video_slot.dart';
@@ -252,7 +253,10 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
     game.sounds.stop(Sfx.rodillos);
     _humming = false;
     final r = _result;
-    if (r != null) game.celebrate(r.win, r.bet);
+    if (r != null) {
+      game.celebrate(r.win, r.bet);
+      game.recordRound(RoundEvent(GameId.slots, wagered: r.bet, payout: r.win));
+    }
   }
 
   /// El bucle de los rodillos está sonando.

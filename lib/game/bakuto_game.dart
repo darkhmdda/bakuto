@@ -3,10 +3,13 @@ import 'dart:ui';
 import 'package:flame/game.dart';
 
 import '../core/pixel.dart';
+import '../core/progress.dart';
 import '../core/settings.dart';
 import '../core/sound.dart';
+import '../core/storage.dart';
 import '../core/wallet.dart';
 import 'scenes/about_scene.dart';
+import 'scenes/achievements_scene.dart';
 import 'scenes/baccarat_scene.dart';
 import 'scenes/blackjack_scene.dart';
 import 'scenes/chohan_scene.dart';
@@ -29,11 +32,15 @@ class BakutoGame extends FlameGame {
     required this.wallet,
     required this.settings,
     this.sounds = const SilentSoundPlayer(),
-  });
+    Progress? progress,
+  }) : progress = progress ?? Progress(MemoryStore());
 
   final Wallet wallet;
   final Settings settings;
   final SoundPlayer sounds;
+
+  /// Estadísticas, logros y rango.
+  final Progress progress;
   late final RouterComponent router;
 
   /// Píxeles físicos por píxel del juego (lo fija la app al colocar el
@@ -66,10 +73,30 @@ class BakutoGame extends FlameGame {
         'settings': Route(SettingsScene.new, maintainState: false),
         'credits': Route(CreditsScene.new, maintainState: false),
         'about': Route(AboutScene.new, maintainState: false),
+        'logros': Route(AchievementsScene.new, maintainState: false),
       },
     );
     add(router);
     add(_blinds);
+    add(toast);
+  }
+
+  /// Avisos de logros y rangos.
+  late final toast = AchievementToast(
+    onShow: (item) =>
+        sounds.play(item.rank ? Sfx.rango : Sfx.logro, volume: 0.7),
+  );
+
+  /// Cierra una ronda: estadísticas, logros nuevos (con su aviso) y rango.
+  void recordRound(RoundEvent e) {
+    final r = progress.record(e);
+    for (final a in r.achievements) {
+      toast.show(ToastItem('¡LOGRO DESBLOQUEADO!', a.title));
+    }
+    final up = r.rankUp;
+    if (up != null) {
+      toast.show(ToastItem('¡SUBES DE RANGO!', up.title, rank: true));
+    }
   }
 
   final _blinds = SceneBlinds();

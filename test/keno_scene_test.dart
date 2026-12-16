@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:bakuto/app.dart';
+import 'package:bakuto/core/progress.dart';
 import 'package:bakuto/core/settings.dart';
 import 'package:bakuto/core/storage.dart';
 import 'package:bakuto/core/wallet.dart';
@@ -89,6 +90,9 @@ void main() {
       if (r.win > 0) wins++;
     }
     expect(wins, greaterThan(0));
+    expect(game.progress.stats(GameId.keno).played, 15);
+    // Recuperar la apuesta (2 de 4) no cuenta como ronda ganada.
+    expect(game.progress.stats(GameId.keno).won, lessThanOrEqualTo(wins));
 
     // Tocar el tablero tras una partida limpia el resultado.
     await tapNumber(50);
