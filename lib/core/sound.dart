@@ -5,8 +5,10 @@ import 'package:flame_audio/flame_audio.dart';
 import 'settings.dart';
 
 /// Efectos de sonido del juego. Cada uno tiene varias variantes que se
-/// eligen al azar para que no suene siempre igual. Los de Kenney están en
-/// `kenney_casino/`; los propios (`tool/efectos.py`), en `efectos/`.
+/// eligen al azar para que no suene siempre igual. Carpetas (en
+/// `assets/audio/`): `kenney_casino/` (Kenney, CC0), `libres/` (grabaciones
+/// con licencia abierta, `tool/sonidos_libres.py`) y `efectos/` (propios,
+/// `tool/efectos.py`).
 enum Sfx {
   /// Pulsar un botón: una ficha que se apoya en el tapete.
   click('chip-lay', 3),
@@ -21,30 +23,33 @@ enum Sfx {
   diceShake('dice-shake', 3),
   diceThrow('dice-throw', 3),
 
-  // Propios.
   /// La bola rodando por la pista hasta caer en la casilla (3,4 s).
-  ruletaGiro('ruleta-giro', 1, own: true),
+  ruletaGiro('ruleta-giro', 1, dir: _own),
 
-  /// Zumbido de los rodillos; suena en bucle con [SoundPlayer.loop].
-  rodillos('rodillos', 1, own: true),
-  rodilloPara('rodillo-para', 1, own: true),
-  premio('premio', 1, own: true),
-  premioGordo('premio-gordo', 1, own: true),
-  bola('bola', 3, own: true),
-  acierto('acierto', 1, own: true),
-  rascar('rascar', 3, own: true),
-  turno('turno', 1, own: true),
-  cubilete('cubilete', 1, own: true),
-  repartir('repartir', 2, own: true),
-  puerta('puerta', 1, own: true);
+  /// Clics de los rodillos; suena en bucle con [SoundPlayer.loop].
+  rodillos('rodillos', 1, dir: _free),
+  rodilloPara('rodillo-para', 3, dir: _free),
+  palanca('palanca', 2, dir: _free),
+  premio('premio', 1, dir: _free),
+  premioGordo('premio-gordo', 1, dir: _free),
+  monedas('monedas', 1, dir: _free),
+  logro('logro', 1, dir: _free),
+  rango('rango', 1, dir: _free),
+  bola('bola', 3, dir: _own),
+  acierto('acierto', 1, dir: _own),
+  rascar('rascar', 3, dir: _free),
+  turno('turno', 1, dir: _free),
+  cubilete('cubilete', 2, dir: _free),
+  repartir('repartir', 2, dir: _own),
+  puerta('puerta', 2, dir: _free);
 
-  const Sfx(this.base, this.variants, {this.own = false});
+  const Sfx(this.base, this.variants, {this.dir = 'kenney_casino/'});
 
   final String base;
   final int variants;
-  final bool own;
 
-  String get dir => own ? 'efectos/' : 'kenney_casino/';
+  /// Carpeta dentro de `assets/audio/`.
+  final String dir;
 
   /// Rutas dentro de `assets/audio/`.
   List<String> get files => [
@@ -54,6 +59,9 @@ enum Sfx {
       for (var i = 1; i <= variants; i++) '$dir$base-$i.ogg',
   ];
 }
+
+const _own = 'efectos/';
+const _free = 'libres/';
 
 /// Reproduce efectos. La implementación silenciosa se usa en los tests.
 abstract interface class SoundPlayer {

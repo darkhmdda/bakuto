@@ -56,6 +56,6 @@ void main() {
     expect(sounds.played, [Sfx.chipsStack, Sfx.premio]);
     sounds.played.clear();
     game.celebrate(100, 10);
-    expect(sounds.played, [Sfx.chipsStack, Sfx.premioGordo]);
+    expect(sounds.played, [Sfx.chipsStack, Sfx.premioGordo, Sfx.monedas]);
   });
 }

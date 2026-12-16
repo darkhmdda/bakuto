@@ -26,6 +26,7 @@ flutter:
   assets:
     - assets/audio/efectos/
     - assets/audio/kenney_casino/
+    - assets/audio/libres/
     - assets/audio/musica/
     - assets/images/
   fonts:

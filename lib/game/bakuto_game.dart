@@ -107,6 +107,7 @@ class BakutoGame extends FlameGame {
   /// Melodía de premio y lluvia de fichas.
   void fanfare({bool big = false}) {
     sounds.play(big ? Sfx.premioGordo : Sfx.premio, volume: 0.7);
+    if (big) sounds.play(Sfx.monedas, volume: 0.6);
     if (isMounted) add(CoinBurst(count: big ? 40 : 14));
   }
 

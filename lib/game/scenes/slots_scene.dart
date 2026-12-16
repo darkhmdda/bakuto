@@ -164,7 +164,7 @@ class SlotsScene extends Component with HasGameReference<BakutoGame> {
         ? video.spin(_bet.value ~/ VideoSlotMachine.lines.length)
         : machine.spin(_bet.value);
     if (result == null) return;
-    game.sounds.play(Sfx.chipsHandle);
+    game.sounds.play(Sfx.palanca, volume: 0.8);
     game.sounds.loop(Sfx.rodillos, volume: 0.5);
     _humming = true;
     _result = result;
