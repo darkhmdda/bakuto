@@ -69,7 +69,9 @@ class LobbyScene extends Component with HasGameReference<BakutoGame> {
     }
 
     _refill = PixelButton(
-      label: 'RECARGA DIARIA',
+      label: game.wallet.testing
+          ? 'RECARGA DE PRUEBA +100.000'
+          : 'RECARGA DIARIA',
       size: Vector2(buttonW, buttonH),
       position: Vector2((w - buttonW) / 2, y + 12),
       color: Palette.goldDark,

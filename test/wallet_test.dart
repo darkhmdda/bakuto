@@ -60,4 +60,17 @@ void main() {
     expect(w.claimDaily(), 0);
     expect(w.balance, 6000);
   });
+
+  test('en versiones de prueba la recarga da 100.000 sin límite', () {
+    final w = Wallet(MemoryStore(), testing: true);
+    expect(w.canClaimDaily, isTrue);
+    expect(w.claimDaily(), Wallet.testerRefill);
+    expect(w.canClaimDaily, isTrue);
+    w.claimDaily();
+    expect(w.balance, Wallet.startingBalance + 2 * Wallet.testerRefill);
+  });
+
+  test('las compilaciones locales y los tests usan la recarga normal', () {
+    expect(Wallet(MemoryStore()).testing, isFalse);
+  });
 }
