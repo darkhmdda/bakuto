@@ -1,4 +1,5 @@
 import 'package:bakuto/core/storage.dart';
+import 'package:bakuto/core/version.dart';
 import 'package:bakuto/core/wallet.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -91,5 +92,18 @@ void main() {
     final again = wallet();
     expect(again.balance, 730 + 420);
     expect(again.atTable, 0);
+  });
+
+  test('desde la 1.0.0 la recarga vuelve a ser diaria', () {
+    expect(isTestVersion('0.7.4'), isTrue);
+    expect(isTestVersion('1.0.0'), isFalse);
+    expect(isTestVersion('1.2.3'), isFalse);
+    expect(isTestVersion('DEV'), isFalse);
+    // Una 1.0.0 (testing: false) solo recarga una vez al día.
+    final w = Wallet(MemoryStore(), testing: false);
+    w.tryBet(900);
+    expect(w.claimDaily(), 900);
+    expect(w.canClaimDaily, isFalse);
+    expect(w.claimDaily(), 0);
   });
 }
